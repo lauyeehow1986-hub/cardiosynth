@@ -1,4 +1,5 @@
 * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+html, body { max-width: 100%; overflow-x: hidden; }
 body { margin: 0; background: #0e131a; color: #e8eef6; padding: 18px; }
 .banner { background: #1c2433; border-left: 4px solid #46c3e1; padding: 10px 14px; font-size: 12px; color: #b7c8dc; margin-bottom: 14px; border-radius: 6px; line-height: 1.5; }
 .banner a { color: #46c3e1; font-weight: 600; text-decoration: none; }
@@ -7,21 +8,33 @@ h1 { margin: 0 0 12px 0; font-size: 20px; color: #46c3e1; letter-spacing: 0.5px;
 h2 { margin: 18px 0 10px 0; font-size: 16px; color: #8de6b3; letter-spacing: 0.4px; }
 h3 { margin: 0 0 6px 0; font-size: 14px; color: #e8eef6; }
 .grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; }
-.deck-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 14px; margin-top: 10px; }
-.panel { background: #161d29; border: 1px solid #263247; border-radius: 10px; padding: 14px; }
+.deck-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 14px; margin-top: 10px; }
+.grid > *, .deck-grid > * { min-width: 0; }
+.panel { background: #161d29; border: 1px solid #263247; border-radius: 10px; padding: 14px; min-width: 0; }
 .golden-panel { background: linear-gradient(135deg, #191d2e 0%, #241931 100%); border: 1px solid #6b4c9a; border-radius: 10px; padding: 14px; margin: 14px 0; }
 .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
-button, select, input[type="number"], input[type="file"] { background: #233044; color: #e8eef6; border: 1px solid #354966; border-radius: 6px; padding: 7px 11px; cursor: pointer; font-size: 13px; }
+button, select, input[type="number"], input[type="file"] { background: #233044; color: #e8eef6; border: 1px solid #354966; border-radius: 6px; padding: 7px 11px; cursor: pointer; font-size: 13px; max-width: 100%; }
 input[type="number"] { width: 88px; cursor: text; }
 button.primary { background: #46c3e1; color: #09121a; font-weight: 700; }
 button.warn { background: #e8a838; color: #09121a; font-weight: 700; }
 button.gold { background: linear-gradient(90deg, #f6c453, #f59b5a); color: #160f04; font-weight: 700; border-color: #ffd57e; }
 button.danger { background: #d64545; color: #fff; font-weight: 700; }
-canvas { width: 100%; background: #090d12; border-radius: 8px; border: 1px solid #243043; display: block; margin-top: 6px; }
+img { max-width: 100%; height: auto; }
+canvas { width: 100%; max-width: 100%; height: auto; background: #090d12; border-radius: 8px; border: 1px solid #243043; display: block; margin-top: 6px; }
 label { font-size: 12px; color: #9db2cb; display: flex; flex-direction: column; gap: 4px; min-width: 145px; }
-.telemetry { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px; color: #8de6b3; margin-top: 8px; line-height: 1.45; }
-.phase-pill { display: inline-block; background: #1e2d3f; border: 1px solid #46c3e1; color: #46c3e1; font-size: 11px; padding: 2px 8px; border-radius: 999px; margin-bottom: 6px; }
-.suite-meta { font-size: 12px; color: #9db2cb; margin-bottom: 8px; }
-.suite-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; gap: 8px; }
-.btn-link { color: #46c3e1; font-size: 12px; text-decoration: none; border: 1px solid #354966; padding: 4px 10px; border-radius: 6px; background: #1c2738; }
+.telemetry { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px; color: #8de6b3; margin-top: 8px; line-height: 1.45; overflow-wrap: anywhere; }
+.phase-pill { display: inline-block; background: #1e2d3f; border: 1px solid #46c3e1; color: #46c3e1; font-size: 11px; padding: 2px 8px; border-radius: 999px; margin-bottom: 6px; max-width: 100%; }
+.suite-meta { font-size: 12px; color: #9db2cb; margin-bottom: 8px; overflow-wrap: anywhere; }
+.suite-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-top: 8px; gap: 8px; }
+.btn-link { color: #46c3e1; font-size: 12px; text-decoration: none; border: 1px solid #354966; padding: 4px 10px; border-radius: 6px; background: #1c2738; display: inline-block; max-width: 100%; }
 .btn-link:hover { background: #26364d; }
+
+@media (max-width: 820px) {
+  body { padding: 10px; }
+  h1 { font-size: 17px; }
+  h2 { font-size: 14px; }
+  .grid { grid-template-columns: 1fr; }
+  .panel { padding: 11px; }
+  button, .btn-link { font-size: 12px; padding: 6px 9px; }
+  .suite-actions { justify-content: flex-start; }
+}

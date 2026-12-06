@@ -56,6 +56,15 @@
   "urls": {
     "wav": "showcase/or_06_watchers_of_the_abyss/master_mix.wav",
     "png": "showcase/or_06_watchers_of_the_abyss/or_visual.png",
-    "manifest": "showcase/or_06_watchers_of_the_abyss/or_manifest.json"
-  }
+    "manifest": "showcase/or_06_watchers_of_the_abyss/or_manifest.json",
+    "haptic_wav": "showcase/or_06_watchers_of_the_abyss/stem_haptic_subpac.wav"
+  },
+  "feature_tags": [
+    "Code STEMI \u00b7 DTB <90m",
+    "90-BPM Chronometer",
+    "S1\u2013S2 Lub-Dub",
+    "Picardy Reperfusion",
+    "IEC 60601-1-8 Notch",
+    "SUBPAC Haptic"
+  ]
 }

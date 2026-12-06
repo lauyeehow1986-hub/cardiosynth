@@ -56,6 +56,14 @@
   "urls": {
     "wav": "showcase/or_01_sterile_horizon/master_mix.wav",
     "png": "showcase/or_01_sterile_horizon/or_visual.png",
-    "manifest": "showcase/or_01_sterile_horizon/or_manifest.json"
-  }
+    "manifest": "showcase/or_01_sterile_horizon/or_manifest.json",
+    "haptic_wav": "showcase/or_01_sterile_horizon/stem_haptic_subpac.wav"
+  },
+  "feature_tags": [
+    "IEC 60601-1-8 Notch",
+    "Lydian Felt Keys",
+    "Ambient Heart Pulse",
+    "Schroeder Stereo",
+    "SUBPAC Haptic"
+  ]
 }

@@ -46,16 +46,20 @@ def test_all_or_suites_pass_safety_and_stereo_gates(tmp_path: Path):
         assert audit["aesthetics_4axis"]["is_outlier"] is False, f"{sid} flagged aesthetic outlier"
         manifest = json.loads(man_p.read_text(encoding="utf-8"))
         assert res["wav_sha256"] == manifest["wav_sha256"]
+        assert "haptic_wav" in manifest.get("urls", {}), f"{sid} manifest missing urls.haptic_wav"
+        tags = manifest.get("feature_tags", [])
+        assert isinstance(tags, list) and len(tags) > 0, f"{sid} manifest missing feature_tags"
+
+        haptic_p = tmp_path / sid / "stem_haptic_subpac.wav"
+        assert haptic_p.exists(), f"Missing stem_haptic_subpac.wav for {sid}"
+        with wave.open(str(haptic_p), "rb") as hwf:
+            assert hwf.getnchannels() == 2, f"{sid} haptic WAV must be 2ch"
+            assert hwf.getframerate() == 44100, f"{sid} haptic WAV must be 44.1 kHz"
+            assert hwf.getnframes() > 0, f"{sid} haptic WAV must have audio frames"
 
         if sid in KITCHEN_SINK_SUITES:
-            haptic_p = tmp_path / sid / "stem_haptic_subpac.wav"
             bundle_p = tmp_path / sid / "control_bundle_kitchen_sink.json"
-            assert haptic_p.exists(), f"Missing stem_haptic_subpac.wav for {sid}"
             assert bundle_p.exists(), f"Missing control_bundle_kitchen_sink.json for {sid}"
-
-            with wave.open(str(haptic_p), "rb") as hwf:
-                assert hwf.getframerate() == 44100, f"{sid} haptic WAV must be 44.1 kHz"
-                assert hwf.getnframes() > 0, f"{sid} haptic WAV must have audio frames"
 
             bundle = json.loads(bundle_p.read_text(encoding="utf-8"))
             for key in ("genomics", "clinical_engine", "midi2_ump", "rave_ddsp", "stage_dmx"):

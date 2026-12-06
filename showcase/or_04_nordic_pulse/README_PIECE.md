@@ -25,3 +25,5 @@
 - `or_gate_6_anti_fatigue_smoothness`: PASS
 - `or_gate_7_crest_dynamism`: PASS
 - `or_gate_8_aesthetics_non_outlier`: PASS
+
+- **SUBPAC Tactile Haptic Stem (25–160 Hz):** `stem_haptic_subpac.wav`

@@ -74,6 +74,13 @@ OR_SUITE_PRESETS: dict[str, dict[str, Any]] = {
         "lead_motif": [6, 4, 2, 4, 7, 6, 4, 1, 2, 4, 6, 7, 6, 4, 2, 0],
         "arp_pattern": [0, 2, 4, 3, 2, 4, 1, 3],
         "pad_cutoff_hz": 1380.0,
+        "feature_tags": [
+            "IEC 60601-1-8 Notch",
+            "Lydian Felt Keys",
+            "Ambient Heart Pulse",
+            "Schroeder Stereo",
+            "SUBPAC Haptic",
+        ],
     },
     "or_02_laminar_flow": {
         "suite_id": "or_02_laminar_flow",
@@ -98,6 +105,13 @@ OR_SUITE_PRESETS: dict[str, dict[str, Any]] = {
         "lead_motif": [4, 5, 4, 2, 0, 2, 4, 7, 6, 4, 2, 3, 4, 2, 0, -1],
         "arp_pattern": [0, 1, 3, 2, 4, 2, 3, 1],
         "pad_cutoff_hz": 1620.0,
+        "feature_tags": [
+            "IEC 60601-1-8 Notch",
+            "Laminar Deep Pulse",
+            "Dorian Stereo Arp",
+            "Warm Sub Bass",
+            "SUBPAC Haptic",
+        ],
     },
     "or_03_microvascular_silk": {
         "suite_id": "or_03_microvascular_silk",
@@ -122,6 +136,13 @@ OR_SUITE_PRESETS: dict[str, dict[str, Any]] = {
         "lead_motif": [4, 2, 4, 5, 7, 5, 4, 2, 0, 2, 4, 5, 4, 2, 1, 0],
         "arp_pattern": [0, 2, 4, 1, 3, 2, 4, 0],
         "pad_cutoff_hz": 1440.0,
+        "feature_tags": [
+            "IEC 60601-1-8 Notch",
+            "Velvet Rhodes",
+            "Microsurgery Pocket",
+            "Lo-Fi Silk Reverb",
+            "SUBPAC Haptic",
+        ],
     },
     "or_04_nordic_pulse": {
         "suite_id": "or_04_nordic_pulse",
@@ -146,6 +167,13 @@ OR_SUITE_PRESETS: dict[str, dict[str, Any]] = {
         "lead_motif": [0, 4, 3, 2, 0, 2, 3, 5, 7, 5, 4, 2, 3, 2, 0, -2],
         "arp_pattern": [0, 2, 1, 4, 3, 2, 4, 1],
         "pad_cutoff_hz": 1520.0,
+        "feature_tags": [
+            "IEC 60601-1-8 Notch",
+            "Nordic Cello Pad",
+            "88 BPM Ostinato",
+            "Wide Stereo Field",
+            "SUBPAC Haptic",
+        ],
     },
     "or_05_golden_meridian": {
         "suite_id": "or_05_golden_meridian",
@@ -171,6 +199,13 @@ OR_SUITE_PRESETS: dict[str, dict[str, Any]] = {
         "lead_motif": [4, 7, 6, 4, 2, 4, 5, 7, 8, 7, 5, 4, 2, 4, 0, 2],
         "arp_pattern": [0, 3, 2, 4, 1, 3, 4, 2],
         "pad_cutoff_hz": 1750.0,
+        "feature_tags": [
+            "IEC 60601-1-8 Notch",
+            "123 BPM Synth-Pop",
+            "Anthem Lift Arc",
+            "Closure & Emergence",
+            "SUBPAC Haptic",
+        ],
     },
     "or_06_watchers_of_the_abyss": {
         "suite_id": "or_06_watchers_of_the_abyss",
@@ -202,6 +237,14 @@ OR_SUITE_PRESETS: dict[str, dict[str, Any]] = {
         "lead_motif": [0, 2, 3, 7, 5, 3, 2, 0, 3, 5, 7, 8, 7, 5, 4, 7],
         "arp_pattern": [0, 2, 4, 5, 3, 4, 2, 1],
         "pad_cutoff_hz": 1580.0,
+        "feature_tags": [
+            "Code STEMI · DTB <90m",
+            "90-BPM Chronometer",
+            "S1–S2 Lub-Dub",
+            "Picardy Reperfusion",
+            "IEC 60601-1-8 Notch",
+            "SUBPAC Haptic",
+        ],
     },
 }
 
@@ -819,6 +862,35 @@ def _synthesize_or_raw_stereo(
     return 0.72 * dry + 0.55 * reverb_applied
 
 
+def render_or_haptic_subpac_stem(
+    bpm: float,
+    duration_sec: float,
+    out_wav_path: Path,
+    sample_rate: int = 44100,
+) -> dict[str, Any]:
+    """Generate a deterministic 25-160 Hz SUBPAC vibrotactile haptic stem for any OR suite."""
+    beat_s = 60.0 / max(40.0, float(bpm))
+    ecg_events: list[dict[str, Any]] = []
+    doppler_events: list[dict[str, Any]] = []
+    idx = 0
+    t = 0.0
+    while t < max(1.0, float(duration_sec) - 0.25):
+        ecg_events.append({"time_s": round(t, 4), "kind": "QRS", "velocity": 0.90 if idx % 4 == 0 else 0.78})
+        doppler_events.append({
+            "time_s": round(t + 0.05, 4),
+            "kind": "aortic_systolic" if idx % 2 == 0 else "mitral_diastolic",
+            "duration_s": min(0.24, beat_s * 0.45),
+        })
+        t += beat_s
+        idx += 1
+    score = {
+        "metadata": {"duration_sec": max(1.0, float(duration_sec) - 1.0)},
+        "ecg_events": ecg_events,
+        "doppler_events": doppler_events,
+    }
+    return p3.render_haptic_subpac_stem(score, out_wav_path, sample_rate=sample_rate)
+
+
 def compose_or_suite(
     suite_id: str,
     output_dir: Path | None = None,
@@ -891,14 +963,22 @@ def compose_or_suite(
         "wav": f"{rel_base}/master_mix.wav",
         "png": f"{rel_base}/or_visual.png" if has_png else None,
         "manifest": f"{rel_base}/or_manifest.json",
+        "haptic_wav": f"{rel_base}/stem_haptic_subpac.wav",
     }
     if ks_bundle is not None:
         (out_dir / "control_bundle_kitchen_sink.json").write_text(
             json.dumps(ks_bundle, indent=2), encoding="utf-8"
         )
-        urls["haptic_wav"] = f"{rel_base}/stem_haptic_subpac.wav"
         urls["kitchen_sink_bundle"] = f"{rel_base}/control_bundle_kitchen_sink.json"
+    else:
+        render_or_haptic_subpac_stem(
+            float(preset["bpm"]),
+            eff_dur,
+            out_dir / "stem_haptic_subpac.wav",
+            sample_rate=sample_rate,
+        )
 
+    feature_tags = list(preset.get("feature_tags") or preset.get("kitchen_sink_features") or [])
     manifest: dict[str, Any] = {
         "suite_id": suite_id,
         "title": preset["title"],
@@ -914,6 +994,7 @@ def compose_or_suite(
         "reverb_wet": round(eff_wet, 3),
         "piece_fingerprint": piece_fp,
         "wav_sha256": wav_sha256,
+        "feature_tags": feature_tags,
         "audit_or": audit,
         "urls": urls,
     }
@@ -954,17 +1035,76 @@ def compose_or_suite(
 - **SUBPAC Tactile Haptic Stem (30–160 Hz):** `stem_haptic_subpac.wav`
 - **Structured Control Bundle:** `control_bundle_kitchen_sink.json`
 """
+    else:
+        readme_md += "\n- **SUBPAC Tactile Haptic Stem (25–160 Hz):** `stem_haptic_subpac.wav`\n"
     (out_dir / "README_PIECE.md").write_text(readme_md, encoding="utf-8")
     return manifest
 
 
+def backfill_or_1_to_6_haptics() -> list[dict[str, Any]]:
+    """
+    Backfill feature_tags + 25-160 Hz SUBPAC haptic stems for OR Suites 1-6
+    while preserving existing master_mix.wav SHA-256 checksums verbatim.
+    """
+    legacy_ids = (
+        "or_01_sterile_horizon",
+        "or_02_laminar_flow",
+        "or_03_microvascular_silk",
+        "or_04_nordic_pulse",
+        "or_05_golden_meridian",
+        "or_06_watchers_of_the_abyss",
+    )
+    summary: list[dict[str, Any]] = []
+    for sid in legacy_ids:
+        preset = OR_SUITE_PRESETS[sid]
+        out_dir = _REPO_ROOT / "showcase" / sid
+        wav_path = out_dir / "master_mix.wav"
+        man_path = out_dir / "or_manifest.json"
+        readme_path = out_dir / "README_PIECE.md"
+        before_sha = hashlib.sha256(wav_path.read_bytes()).hexdigest()
+        manifest = json.loads(man_path.read_text(encoding="utf-8"))
+        eff_dur = float(manifest.get("duration_sec", preset["duration_sec"]))
+        bpm = float(manifest.get("bpm", preset["bpm"]))
+        sr = int(manifest.get("sample_rate", 44100))
+
+        haptic_path = out_dir / "stem_haptic_subpac.wav"
+        haptic_info = render_or_haptic_subpac_stem(bpm, eff_dur, haptic_path, sample_rate=sr)
+
+        manifest.setdefault("urls", {})["haptic_wav"] = f"showcase/{sid}/stem_haptic_subpac.wav"
+        manifest["feature_tags"] = list(preset["feature_tags"])
+        man_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+
+        if readme_path.exists():
+            rm = readme_path.read_text(encoding="utf-8")
+            if "stem_haptic_subpac.wav" not in rm:
+                rm = rm.rstrip() + "\n\n- **SUBPAC Tactile Haptic Stem (25–160 Hz):** `stem_haptic_subpac.wav`\n"
+                readme_path.write_text(rm, encoding="utf-8")
+
+        after_sha = hashlib.sha256(wav_path.read_bytes()).hexdigest()
+        if before_sha != after_sha or after_sha != manifest.get("wav_sha256"):
+            raise RuntimeError(f"master_mix.wav checksum changed unexpectedly for {sid}")
+        summary.append({
+            "suite_id": sid,
+            "master_wav_unchanged": True,
+            "wav_sha256_prefix": after_sha[:16],
+            "haptic_rms": haptic_info["rms"],
+            "feature_tags_count": len(manifest["feature_tags"]),
+        })
+    return summary
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Compose and master 5 stereo Operating Theatre suites.")
+    parser = argparse.ArgumentParser(description="Compose and master 10 stereo Operating Theatre & Cath-Lab suites.")
     parser.add_argument("--suite", default="all", help="Suite ID or 'all'")
     parser.add_argument("--duration", type=float, default=None, help="Override duration in seconds")
     parser.add_argument("--seed", type=int, default=None, help="Override deterministic seed")
     parser.add_argument("--notch-db", type=float, default=-5.5, help="2.65 kHz OR alarm headroom cut (dB)")
+    parser.add_argument("--backfill-haptics", action="store_true", help="Backfill Suites 1-6 tags + SUBPAC haptics without touching master_mix.wav")
     args = parser.parse_args()
+
+    if args.backfill_haptics:
+        print(json.dumps(backfill_or_1_to_6_haptics(), indent=2))
+        return
 
     targets = list(OR_SUITE_PRESETS.keys()) if args.suite == "all" else [args.suite]
     results = []

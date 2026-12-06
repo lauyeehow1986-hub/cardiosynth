@@ -65,6 +65,13 @@ class _COOPCOEPHandler(SimpleHTTPRequestHandler):
         self.send_header("Cross-Origin-Resource-Policy", "same-origin")
         super().end_headers()
 
+    def copyfile(self, source: Any, outputfile: Any) -> None:
+        try:
+            super().copyfile(source, outputfile)
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            # Browsers frequently abort range/metadata probes on media or navigation
+            return
+
     def do_GET(self) -> None:
         clean_path = unquote(self.path.split("?", 1)[0].split("#", 1)[0])
         if clean_path == "/api/or_suites":
@@ -175,6 +182,12 @@ class _COOPCOEPHandler(SimpleHTTPRequestHandler):
             self._send_json(500, {"error": f"Composition failed: {exc}"})
 
 
+class _StudioHTTPServer(ThreadingHTTPServer):
+    request_queue_size = 64
+    allow_reuse_address = True
+    daemon_threads = True
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description="Serve CardioSynth v7.0 Web Studio + Showcase with COOP/COEP headers")
     p.add_argument("--port", type=int, default=8080)
@@ -182,7 +195,7 @@ def main() -> None:
     print(f"CardioSynth v7.0 Studio    -> http://127.0.0.1:{args.port}/index.html")
     print(f"CardioSynth v7.0 Showcase  -> http://127.0.0.1:{args.port}/showcase.html")
     print(f"CardioSynth OR Studio      -> http://127.0.0.1:{args.port}/or_studio.html")
-    ThreadingHTTPServer(("127.0.0.1", args.port), _COOPCOEPHandler).serve_forever()
+    _StudioHTTPServer(("127.0.0.1", args.port), _COOPCOEPHandler).serve_forever()
 
 
 if __name__ == "__main__":
