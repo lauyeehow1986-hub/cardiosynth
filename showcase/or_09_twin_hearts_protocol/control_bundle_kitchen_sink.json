@@ -1,0 +1,652 @@
+{
+  "suite_id": "or_09_twin_hearts_protocol",
+  "genomics": {
+    "label": "TTN (Titin Truncating Variant \u2014 Dilated Cardiomyopathy)",
+    "category": "human_cardiomyopathy",
+    "length_bp": 54,
+    "gc_content_pct": 53.7,
+    "spectral_brightness_hz": 2153.6,
+    "derived_scale_intervals": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      6,
+      7
+    ],
+    "codon_rhythm_mask": [
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "protein_20tone_model": {
+      "amino_acid_sequence": "MTTQAPTFTQPLQSVVVL",
+      "vibrational_hz_sequence": [
+        233.08,
+        392.0,
+        392.0,
+        277.18,
+        493.88,
+        440.0,
+        392.0,
+        207.65,
+        392.0,
+        277.18,
+        440.0,
+        329.63,
+        277.18,
+        466.16,
+        415.3,
+        415.3,
+        415.3,
+        329.63
+      ],
+      "mutation_count": 1,
+      "mutations": [
+        {
+          "codon_index": 9,
+          "wild_type": "Q",
+          "mutant": "*",
+          "type": "nonsense_truncation",
+          "wt_hz": 277.18,
+          "mut_hz": 0.0,
+          "pitch_shift_semitones": -24.0
+        }
+      ]
+    },
+    "phenotype_overrides": {
+      "rhythm": "ventricular_bigeminy",
+      "emd_ms": 110.0,
+      "reynolds_number": 2150.0,
+      "root_midi": 48
+    },
+    "genomic_fingerprint": "7ee291f2eda2186e"
+  },
+  "clinical_engine": {
+    "transplant_double_heart": {
+      "physiology": "transplant_double_heart",
+      "donor_bpm": 96.0,
+      "recipient_atrial_bpm": 72.0,
+      "denervated_hrv_rmssd_ms": 4.2,
+      "polyrhythm_ratio": 1.333,
+      "donor_beats": 96,
+      "recipient_p_waves": 72
+    },
+    "maternal_fetal_coupling": {
+      "physiology": "maternal_fetal_coupling",
+      "maternal_bpm": 72.0,
+      "fetal_bpm": 144.0,
+      "phase_lock_ratio": "2:1",
+      "maternal_beats": 72,
+      "fetal_beats": 144
+    },
+    "gls_17segment_choir": {
+      "mean_gls_pct": -15.22,
+      "voices": [
+        {
+          "segment": 1,
+          "gls_pct": -20.5,
+          "motion": "normal",
+          "gain": 0.85,
+          "phase_inverted": false,
+          "onset_lag_ms": 0.0
+        },
+        {
+          "segment": 2,
+          "gls_pct": -19.8,
+          "motion": "normal",
+          "gain": 0.85,
+          "phase_inverted": false,
+          "onset_lag_ms": 0.0
+        },
+        {
+          "segment": 3,
+          "gls_pct": -21.0,
+          "motion": "normal",
+          "gain": 0.85,
+          "phase_inverted": false,
+          "onset_lag_ms": 0.0
+        },
+        {
+          "segment": 4,
+          "gls_pct": -18.5,
+          "motion": "normal",
+          "gain": 0.85,
+          "phase_inverted": false,
+          "onset_lag_ms": 0.0
+        },
+        {
+          "segment": 5,
+          "gls_pct": -19.2,
+          "motion": "normal",
+          "gain": 0.85,
+          "phase_inverted": false,
+          "onset_lag_ms": 0.0
+        },
+        {
+          "segment": 6,
+          "gls_pct": -20.0,
+          "motion": "normal",
+          "gain": 0.85,
+          "phase_inverted": false,
+          "onset_lag_ms": 0.0
+        },
+        {
+          "segment": 7,
+          "gls_pct": -19.0,
+          "motion": "normal",
+          "gain": 0.85,
+          "phase_inverted": false,
+          "onset_lag_ms": 0.0
+        },
+        {
+          "segment": 8,
+          "gls_pct": -18.4,
+          "motion": "normal",
+          "gain": 0.85,
+          "phase_inverted": false,
+          "onset_lag_ms": 0.0
+        },
+        {
+          "segment": 9,
+          "gls_pct": -11.0,
+          "motion": "hypokinetic",
+          "gain": 0.48,
+          "phase_inverted": false,
+          "onset_lag_ms": 28.0
+        },
+        {
+          "segment": 10,
+          "gls_pct": -4.5,
+          "motion": "severely_hypokinetic",
+          "gain": 0.25,
+          "phase_inverted": false,
+          "onset_lag_ms": 48.0
+        },
+        {
+          "segment": 11,
+          "gls_pct": 0.0,
+          "motion": "akinetic_silent",
+          "gain": 0.0,
+          "phase_inverted": false,
+          "onset_lag_ms": 0.0
+        },
+        {
+          "segment": 12,
+          "gls_pct": -18.2,
+          "motion": "normal",
+          "gain": 0.85,
+          "phase_inverted": false,
+          "onset_lag_ms": 0.0
+        },
+        {
+          "segment": 13,
+          "gls_pct": -19.5,
+          "motion": "normal",
+          "gain": 0.85,
+          "phase_inverted": false,
+          "onset_lag_ms": 0.0
+        },
+        {
+          "segment": 14,
+          "gls_pct": -18.8,
+          "motion": "normal",
+          "gain": 0.85,
+          "phase_inverted": false,
+          "onset_lag_ms": 0.0
+        },
+        {
+          "segment": 15,
+          "gls_pct": 3.2,
+          "motion": "dyskinetic_inverted",
+          "gain": 0.6,
+          "phase_inverted": true,
+          "onset_lag_ms": 65.0
+        },
+        {
+          "segment": 16,
+          "gls_pct": -16.0,
+          "motion": "hypokinetic",
+          "gain": 0.48,
+          "phase_inverted": false,
+          "onset_lag_ms": 8.0
+        },
+        {
+          "segment": 17,
+          "gls_pct": -17.5,
+          "motion": "hypokinetic",
+          "gain": 0.48,
+          "phase_inverted": false,
+          "onset_lag_ms": 2.0
+        }
+      ]
+    },
+    "pv_loop_vector_synth": {
+      "edv_ml": 135.0,
+      "esv_ml": 58.0,
+      "sv_ml": 77.0,
+      "ef_pct": 57.0,
+      "ees_contractility": 2.396,
+      "ea_afterload": 1.494,
+      "ventriculo_arterial_coupling": 0.624,
+      "stroke_work_mmhg_ml": 6741.3,
+      "vector_hz": 132.1,
+      "xy_wav_path": null
+    },
+    "swan_ganz_pullback": {
+      "schema": "swan_ganz_v4",
+      "stages": [
+        {
+          "stage": 1,
+          "chamber": "Right Atrium (RA)",
+          "pressure_mmhg": "2-8 (mean 5)",
+          "landmarks": [
+            "a-wave (atrial kick)",
+            "c-wave (TV bulge)",
+            "v-wave (passive fill)"
+          ],
+          "synth_timbre": "Soft low-pressure triple-lobe sine swell (180 Hz)"
+        },
+        {
+          "stage": 2,
+          "chamber": "Right Ventricle (RV)",
+          "pressure_mmhg": "25 / 4",
+          "landmarks": [
+            "Steep systolic upstroke",
+            "Zero diastolic baseline"
+          ],
+          "synth_timbre": "Sawtooth percussive spike (260 Hz)"
+        },
+        {
+          "stage": 3,
+          "chamber": "Pulmonary Artery (PA)",
+          "pressure_mmhg": "25 / 10",
+          "landmarks": [
+            "Elevated diastolic floor",
+            "Dicrotic notch (pulmonic closure)"
+          ],
+          "synth_timbre": "Resonant filter step-up + crisp dicrotic notch click (340 Hz)"
+        },
+        {
+          "stage": 4,
+          "chamber": "PCWP (Wedge)",
+          "pressure_mmhg": "6-12 (mean 9)",
+          "landmarks": [
+            "Damped LA a-v waves"
+          ],
+          "synth_timbre": "Deeply low-pass damped stereo pad (150 Hz)"
+        }
+      ]
+    },
+    "multi_heart_ensemble": {
+      "ensemble_size": 3,
+      "audio_transport": "SonoBus (AOO PCM/Opus P2P)",
+      "clock_sync": "Ableton Link + 64-bit NTP OSC #bundles",
+      "performers": [
+        {
+          "performer": "Donor-Atria",
+          "lsl_stream": "CardioSynth_PolarH10_1",
+          "osc_namespace": "/cardio/ensemble/p1",
+          "stereo_pan": -0.75,
+          "scale_role": "bass_pulse"
+        },
+        {
+          "performer": "Native-Atria",
+          "lsl_stream": "CardioSynth_PolarH10_2",
+          "osc_namespace": "/cardio/ensemble/p2",
+          "stereo_pan": 0.0,
+          "scale_role": "atrial_pluck"
+        },
+        {
+          "performer": "Fetal-2x",
+          "lsl_stream": "CardioSynth_PolarH10_3",
+          "osc_namespace": "/cardio/ensemble/p3",
+          "stereo_pan": 0.75,
+          "scale_role": "harmonic_pad"
+        }
+      ]
+    },
+    "ventilator_capnography": {
+      "mode": "cardiogenic_oscillations",
+      "resp_rate_bpm": 14.0,
+      "etco2_mmhg": 36.0,
+      "base_hz": 160.2
+    },
+    "iec_auditory_icon": {
+      "standard": "IEC 60601-1-8:2006/Amd 2:2020 (Educational Simulation Mode)",
+      "category": "oxygenation",
+      "priority": "medium",
+      "fundamental_hz": 392.0,
+      "harmonic_count": 6,
+      "wav_path": null,
+      "rms": 0.1943
+    },
+    "devices_sculpted": [
+      "lvad_heartmate3",
+      "mechanical_valve"
+    ]
+  },
+  "midi2_ump": {
+    "protocol": "MIDI 2.0 UMP (M2-104-UM / Network MIDI 2.0 UDP)",
+    "mdns_service": "_midi2._udp.local.",
+    "packet_count": 80,
+    "packets_sample": [
+      {
+        "time_s": 0.25,
+        "note": 70,
+        "group": 0,
+        "ump_note_on_hex": "40904600e8720000",
+        "ump_cc74_32bit_hex": "4000464a78f1e3c7"
+      },
+      {
+        "time_s": 0.9739,
+        "note": 72,
+        "group": 0,
+        "ump_note_on_hex": "40904800d4fd0000",
+        "ump_cc74_32bit_hex": "4000484a78f1e3c7"
+      },
+      {
+        "time_s": 1.678,
+        "note": 73,
+        "group": 0,
+        "ump_note_on_hex": "40904900d5c20000",
+        "ump_cc74_32bit_hex": "4000494a78f1e3c7"
+      },
+      {
+        "time_s": 2.369,
+        "note": 72,
+        "group": 0,
+        "ump_note_on_hex": "40904800e7ef0000",
+        "ump_cc74_32bit_hex": "4000484a78f1e3c7"
+      },
+      {
+        "time_s": 3.1054,
+        "note": 70,
+        "group": 0,
+        "ump_note_on_hex": "40904600d0e50000",
+        "ump_cc74_32bit_hex": "4000464a78f1e3c7"
+      },
+      {
+        "time_s": 3.8891,
+        "note": 68,
+        "group": 0,
+        "ump_note_on_hex": "40904400ce970000",
+        "ump_cc74_32bit_hex": "4000444a78f1e3c7"
+      },
+      {
+        "time_s": 4.716,
+        "note": 66,
+        "group": 0,
+        "ump_note_on_hex": "40904200d1260000",
+        "ump_cc74_32bit_hex": "4000424a78f1e3c7"
+      },
+      {
+        "time_s": 5.494,
+        "note": 65,
+        "group": 0,
+        "ump_note_on_hex": "40904100e8720000",
+        "ump_cc74_32bit_hex": "4000414a78f1e3c7"
+      },
+      {
+        "time_s": 6.2166,
+        "note": 66,
+        "group": 0,
+        "ump_note_on_hex": "40904200d6030000",
+        "ump_cc74_32bit_hex": "4000424a78f1e3c7"
+      },
+      {
+        "time_s": 6.904,
+        "note": 63,
+        "group": 0,
+        "ump_note_on_hex": "40903f00d4bc0000",
+        "ump_cc74_32bit_hex": "40003f4a78f1e3c7"
+      },
+      {
+        "time_s": 7.6167,
+        "note": 65,
+        "group": 0,
+        "ump_note_on_hex": "40904100e72a0000",
+        "ump_cc74_32bit_hex": "4000414a78f1e3c7"
+      },
+      {
+        "time_s": 8.3655,
+        "note": 66,
+        "group": 0,
+        "ump_note_on_hex": "40904200d0200000",
+        "ump_cc74_32bit_hex": "4000424a78f1e3c7"
+      },
+      {
+        "time_s": 9.1619,
+        "note": 73,
+        "group": 0,
+        "ump_note_on_hex": "40904900ce550000",
+        "ump_cc74_32bit_hex": "4000494a78f1e3c7"
+      },
+      {
+        "time_s": 9.9908,
+        "note": 63,
+        "group": 0,
+        "ump_note_on_hex": "40903f00e3d60000",
+        "ump_cc74_32bit_hex": "40003f4a78f1e3c7"
+      },
+      {
+        "time_s": 10.8039,
+        "note": 65,
+        "group": 0,
+        "ump_note_on_hex": "40904100d4390000",
+        "ump_cc74_32bit_hex": "4000414a78f1e3c7"
+      },
+      {
+        "time_s": 11.5241,
+        "note": 63,
+        "group": 0,
+        "ump_note_on_hex": "40903f00d6860000",
+        "ump_cc74_32bit_hex": "40003f4a78f1e3c7"
+      }
+    ]
+  },
+  "ableton_link": {
+    "protocol": "Ableton Link + Link Audio",
+    "bpm": 80.0,
+    "quantum_beats": 4.0,
+    "link_audio_enabled": true,
+    "sync_tolerance_ms": 3.0,
+    "channels": [
+      "CardioSynth_Master_L",
+      "CardioSynth_Master_R",
+      "CardioSynth_Doppler_L",
+      "CardioSynth_Doppler_R"
+    ],
+    "usage_note": "Synchronize live SuperCollider / DAW peers via Ableton Link beat & phase clock."
+  },
+  "rave_ddsp": {
+    "rave_causal_latency_ms_est": 5.0,
+    "ddsp_realtime_latency_ms_est": 1.8,
+    "rave_latents_z": [
+      -1.632,
+      -0.062,
+      0.32,
+      -0.2
+    ],
+    "ddsp_controls": {
+      "harmonic_tilt": 0.587,
+      "noise_mix": 0.303,
+      "vibrato_depth": 0.038
+    },
+    "osc_address": "/cardio/neural/rave_z"
+  },
+  "stage_dmx": {
+    "artnet_udp_port": 6454,
+    "cue_count": 11,
+    "cues": [
+      {
+        "time_s": 0.25,
+        "dmx_rgb": [
+          110,
+          153,
+          167
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e020000000006ff6e99a70000"
+      },
+      {
+        "time_s": 0.9739,
+        "dmx_rgb": [
+          110,
+          153,
+          167
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e040000000006ff6e99a70000"
+      },
+      {
+        "time_s": 1.678,
+        "dmx_rgb": [
+          110,
+          153,
+          167
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e060000000006ff6e99a70000"
+      },
+      {
+        "time_s": 2.369,
+        "dmx_rgb": [
+          110,
+          153,
+          167
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e080000000006ff6e99a70000"
+      },
+      {
+        "time_s": 3.1054,
+        "dmx_rgb": [
+          110,
+          153,
+          167
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e0a0000000006ff6e99a70000"
+      },
+      {
+        "time_s": 3.8891,
+        "dmx_rgb": [
+          110,
+          153,
+          167
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e0c0000000006ff6e99a70000"
+      },
+      {
+        "time_s": 4.716,
+        "dmx_rgb": [
+          110,
+          153,
+          167
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e0e0000000006ff6e99a70000"
+      },
+      {
+        "time_s": 5.494,
+        "dmx_rgb": [
+          110,
+          153,
+          167
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e100000000006ff6e99a70000"
+      },
+      {
+        "time_s": 6.2166,
+        "dmx_rgb": [
+          110,
+          153,
+          167
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e130000000006ff6e99a70000"
+      },
+      {
+        "time_s": 6.904,
+        "dmx_rgb": [
+          110,
+          153,
+          167
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e150000000006ff6e99a70000"
+      },
+      {
+        "time_s": 7.6167,
+        "dmx_rgb": [
+          110,
+          153,
+          167
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e170000000006ff6e99a70000"
+      }
+    ],
+    "hydra_sketch_path": "visuals/hydra_cardio_sketch.js",
+    "webxr_6dof_scene": {
+      "coordinate_frame": "inside_left_ventricle_origin",
+      "radius_m": 2.4,
+      "sources": [
+        {
+          "id": "aortic_outflow",
+          "xyz": [
+            1.4,
+            0.8,
+            -0.6
+          ],
+          "driver": "Track 3 Systolic Doppler"
+        },
+        {
+          "id": "mitral_inflow",
+          "xyz": [
+            -1.4,
+            0.5,
+            -0.4
+          ],
+          "driver": "Track 4 Diastolic Mitral"
+        },
+        {
+          "id": "carto_scar_ring",
+          "xyz": [
+            0.0,
+            0.0,
+            1.8
+          ],
+          "driver": "ATK 3D FOA Spatializer"
+        }
+      ]
+    }
+  },
+  "haptic_subpac": {
+    "stem": "haptic_subpac_30_160hz",
+    "path": "showcase/or_09_twin_hearts_protocol/stem_haptic_subpac.wav",
+    "tactile_band_hz": [
+      25.0,
+      160.0
+    ],
+    "peak": 0.891,
+    "rms": 0.1929
+  }
+}

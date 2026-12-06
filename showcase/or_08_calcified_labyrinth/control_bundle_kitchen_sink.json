@@ -1,0 +1,642 @@
+{
+  "suite_id": "or_08_calcified_labyrinth",
+  "genomics": {
+    "label": "LMNA (Dilated Cardiomyopathy & Progressive AV Conduction Block)",
+    "category": "human_cardiomyopathy",
+    "length_bp": 54,
+    "gc_content_pct": 79.63,
+    "spectral_brightness_hz": 2879.6,
+    "derived_scale_intervals": [
+      0,
+      2,
+      4,
+      5,
+      6,
+      9,
+      10
+    ],
+    "codon_rhythm_mask": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    "protein_20tone_model": {
+      "amino_acid_sequence": "METPSQRRATRSGAQASS",
+      "vibrational_hz_sequence": [
+        233.08,
+        246.94,
+        392.0,
+        440.0,
+        466.16,
+        277.18,
+        196.0,
+        196.0,
+        493.88,
+        392.0,
+        196.0,
+        466.16,
+        523.25,
+        493.88,
+        277.18,
+        493.88,
+        466.16,
+        466.16
+      ],
+      "mutation_count": 1,
+      "mutations": [
+        {
+          "codon_index": 6,
+          "wild_type": "R",
+          "mutant": "W",
+          "type": "missense",
+          "wt_hz": 196.0,
+          "mut_hz": 174.61,
+          "pitch_shift_semitones": -2.0
+        }
+      ]
+    },
+    "phenotype_overrides": {
+      "rhythm": "complete_av_block",
+      "emd_ms": 135.0,
+      "bpm": 38.0,
+      "atrial_bpm": 86.0,
+      "root_midi": 43
+    },
+    "genomic_fingerprint": "e6f8545459903505"
+  },
+  "clinical_engine": {
+    "ffr_ifr_pullback": {
+      "lesion_ffr": 0.72,
+      "lesion_ifr": 0.81,
+      "hemodynamically_significant": true,
+      "pd_pa_pitch_detune_semitones": -5.6,
+      "virtual_pci_post_ffr": 0.94,
+      "post_pci_detune_semitones": -1.2,
+      "agatston_score": 640,
+      "calcium_tier": "severe_calcification",
+      "recommended_devices": [
+        "rotablator",
+        "shockwave_ivl",
+        "stent_deploy"
+      ]
+    },
+    "carto_3d_isochrones": {
+      "schema": "carto_3d_lat_v4",
+      "scar_nodes": [
+        1,
+        7,
+        13
+      ],
+      "spatial_nodes": [
+        {
+          "node": 0,
+          "azimuth_deg": -180.0,
+          "elevation_deg": 0.0,
+          "is_scar": false,
+          "lat_ms": 0.0,
+          "gain": 0.85
+        },
+        {
+          "node": 1,
+          "azimuth_deg": -150.0,
+          "elevation_deg": 12.0,
+          "is_scar": true,
+          "lat_ms": null,
+          "gain": 0.0
+        },
+        {
+          "node": 2,
+          "azimuth_deg": -120.0,
+          "elevation_deg": 21.0,
+          "is_scar": false,
+          "lat_ms": 57.0,
+          "gain": 0.85
+        },
+        {
+          "node": 3,
+          "azimuth_deg": -90.0,
+          "elevation_deg": 24.9,
+          "is_scar": false,
+          "lat_ms": 43.5,
+          "gain": 0.85
+        },
+        {
+          "node": 4,
+          "azimuth_deg": -60.0,
+          "elevation_deg": 22.7,
+          "is_scar": false,
+          "lat_ms": 58.0,
+          "gain": 0.85
+        },
+        {
+          "node": 5,
+          "azimuth_deg": -30.0,
+          "elevation_deg": 15.0,
+          "is_scar": false,
+          "lat_ms": 72.5,
+          "gain": 0.85
+        },
+        {
+          "node": 6,
+          "azimuth_deg": 0.0,
+          "elevation_deg": 3.5,
+          "is_scar": false,
+          "lat_ms": 87.0,
+          "gain": 0.85
+        },
+        {
+          "node": 7,
+          "azimuth_deg": 30.0,
+          "elevation_deg": -8.8,
+          "is_scar": true,
+          "lat_ms": null,
+          "gain": 0.0
+        },
+        {
+          "node": 8,
+          "azimuth_deg": 60.0,
+          "elevation_deg": -18.9,
+          "is_scar": false,
+          "lat_ms": 144.0,
+          "gain": 0.85
+        },
+        {
+          "node": 9,
+          "azimuth_deg": 90.0,
+          "elevation_deg": -24.4,
+          "is_scar": false,
+          "lat_ms": 130.5,
+          "gain": 0.85
+        },
+        {
+          "node": 10,
+          "azimuth_deg": 120.0,
+          "elevation_deg": -24.0,
+          "is_scar": false,
+          "lat_ms": 145.0,
+          "gain": 0.85
+        },
+        {
+          "node": 11,
+          "azimuth_deg": 150.0,
+          "elevation_deg": -17.6,
+          "is_scar": false,
+          "lat_ms": 159.5,
+          "gain": 0.85
+        }
+      ]
+    },
+    "salience_mix": {
+      "acute_event": "cath_intervention",
+      "gains": {
+        "g1_ventricular": 0.8,
+        "g2_atrial": 0.3,
+        "g3_systolic": 0.62,
+        "g4_diastolic": 0.6,
+        "g5_pcg": 0.66,
+        "g6_pad": 0.24,
+        "g7_devices": 0.9,
+        "g8_mcs": 0.45,
+        "g9_ventilator": 0.22
+      }
+    },
+    "deepcac2_cac": {
+      "source": "DeepCAC2_NLST_CC_BY_4.0",
+      "cacs_agatston": 640.0,
+      "risk_category": 3,
+      "heart_volume_ml": 710.0,
+      "lesion_count": 4,
+      "reynolds_suggested": 4000.0,
+      "karplus_damping": 0.16,
+      "recommended_devices": [
+        "rotablator",
+        "shockwave_ivl",
+        "stent_deploy"
+      ]
+    },
+    "dicom_ps315_deid": {
+      "ct": {
+        "ps315_status": "deidentified",
+        "modality": "CT",
+        "source_sha256_prefix": "3be6c0cf5be369b0",
+        "output_path": "ct_deid.dcm",
+        "burned_in_risk_detected": true,
+        "pixel_banners_masked": true,
+        "uids_remapped": true,
+        "transfer_syntax_out": "1.2.840.10008.1.2.1"
+      },
+      "mr": {
+        "ps315_status": "deidentified",
+        "modality": "MR",
+        "source_sha256_prefix": "5293524d35400cf2",
+        "output_path": "mr_deid.dcm",
+        "burned_in_risk_detected": true,
+        "pixel_banners_masked": true,
+        "uids_remapped": true,
+        "transfer_syntax_out": "1.2.840.10008.1.2.1"
+      }
+    },
+    "dicom_ct_hu_profile": {
+      "modality": "CT",
+      "backend": "pydicom",
+      "shape": [
+        64,
+        64
+      ],
+      "hu_range": [
+        -1024.0,
+        3200.0
+      ],
+      "tissue_fractions": {
+        "air_lung_lt_m200": 0.6836,
+        "fat_m120_m90": 0.0,
+        "blood_myocardium_13_80": 0.3076,
+        "calcium_ge_130": 0.0078,
+        "metal_stent_gt_3000": 0.00098
+      },
+      "agatston_proxy_score": 24.0,
+      "synth_material_profile": {
+        "karplus_strong_damping": 0.527,
+        "filter_brightness_hz": 959.6,
+        "bell_metallic_partials_gain": 0.078,
+        "recommended_devices": [
+          "stent_deploy"
+        ]
+      }
+    },
+    "dicom_mr_waveterrain": {
+      "modality": "MR",
+      "backend": "pydicom",
+      "num_frames": 12,
+      "frame_time_ms": 41.67,
+      "cine_rate_fps": 24.0,
+      "lge_spatial_entropy_bits": 1.7052,
+      "reentry_echo_feedback": 0.15,
+      "cavity_area_curve": [
+        0.6476,
+        0.5226,
+        0.4184,
+        0.3628,
+        0.3542,
+        0.7309,
+        0.7309,
+        0.3542,
+        0.3628,
+        0.4184,
+        0.5226,
+        0.6476
+      ],
+      "ef_area_change_proxy_pct": 51.5,
+      "wavetable_size": 256,
+      "wavetable_count": 12
+    },
+    "opencarp_cellml": {
+      "simulator": "openCARP_CellML",
+      "samples": 40,
+      "v_rest_mv": -85.0,
+      "v_peak_mv": 30.0,
+      "dv_dt_max_mv_per_ms": 11.5,
+      "apd90_ms": 322.47,
+      "synth_mapping": {
+        "qtc_release_s": 0.645,
+        "fm_attack_sharpness": 0.1
+      }
+    },
+    "iec_auditory_icon": {
+      "standard": "IEC 60601-1-8:2006/Amd 2:2020 (Educational Simulation Mode)",
+      "category": "cardiovascular",
+      "priority": "medium",
+      "fundamental_hz": 261.63,
+      "harmonic_count": 6,
+      "wav_path": null,
+      "rms": 0.1576
+    },
+    "devices_sculpted": [
+      "rotablator",
+      "shockwave_ivl",
+      "impella_pump"
+    ]
+  },
+  "midi2_ump": {
+    "protocol": "MIDI 2.0 UMP (M2-104-UM / Network MIDI 2.0 UDP)",
+    "mdns_service": "_midi2._udp.local.",
+    "packet_count": 112,
+    "packets_sample": [
+      {
+        "time_s": 0.25,
+        "note": 73,
+        "group": 0,
+        "ump_note_on_hex": "40904900def90000",
+        "ump_cc74_32bit_hex": "4000494ae1c3870d"
+      },
+      {
+        "time_s": 0.7679,
+        "note": 68,
+        "group": 0,
+        "ump_note_on_hex": "40904400f5800000",
+        "ump_cc74_32bit_hex": "4000444ae1c3870d"
+      },
+      {
+        "time_s": 1.2458,
+        "note": 66,
+        "group": 0,
+        "ump_note_on_hex": "40904200df3b0000",
+        "ump_cc74_32bit_hex": "4000424ae1c3870d"
+      },
+      {
+        "time_s": 1.7566,
+        "note": 68,
+        "group": 0,
+        "ump_note_on_hex": "40904400dfff0000",
+        "ump_cc74_32bit_hex": "4000444ae1c3870d"
+      },
+      {
+        "time_s": 2.2549,
+        "note": 69,
+        "group": 0,
+        "ump_note_on_hex": "40904500f4fd0000",
+        "ump_cc74_32bit_hex": "4000454ae1c3870d"
+      },
+      {
+        "time_s": 2.7436,
+        "note": 71,
+        "group": 0,
+        "ump_note_on_hex": "40904700ddb10000",
+        "ump_cc74_32bit_hex": "4000474ae1c3870d"
+      },
+      {
+        "time_s": 3.2865,
+        "note": 71,
+        "group": 0,
+        "ump_note_on_hex": "40904700dbe70000",
+        "ump_cc74_32bit_hex": "4000474ae1c3870d"
+      },
+      {
+        "time_s": 3.863,
+        "note": 71,
+        "group": 0,
+        "ump_note_on_hex": "40904700dbe70000",
+        "ump_cc74_32bit_hex": "4000474ae1c3870d"
+      },
+      {
+        "time_s": 4.4399,
+        "note": 71,
+        "group": 0,
+        "ump_note_on_hex": "40904700efde0000",
+        "ump_cc74_32bit_hex": "4000474ae1c3870d"
+      },
+      {
+        "time_s": 5.0255,
+        "note": 73,
+        "group": 0,
+        "ump_note_on_hex": "40904900ddf30000",
+        "ump_cc74_32bit_hex": "4000494ae1c3870d"
+      },
+      {
+        "time_s": 5.5623,
+        "note": 71,
+        "group": 0,
+        "ump_note_on_hex": "40904700dfbe0000",
+        "ump_cc74_32bit_hex": "4000474ae1c3870d"
+      },
+      {
+        "time_s": 6.0628,
+        "note": 69,
+        "group": 0,
+        "ump_note_on_hex": "40904500f4fd0000",
+        "ump_cc74_32bit_hex": "4000454ae1c3870d"
+      },
+      {
+        "time_s": 6.5511,
+        "note": 71,
+        "group": 0,
+        "ump_note_on_hex": "40904700e0820000",
+        "ump_cc74_32bit_hex": "4000474ae1c3870d"
+      },
+      {
+        "time_s": 7.0407,
+        "note": 66,
+        "group": 0,
+        "ump_note_on_hex": "40904200dfff0000",
+        "ump_cc74_32bit_hex": "4000424ae1c3870d"
+      },
+      {
+        "time_s": 7.5372,
+        "note": 68,
+        "group": 0,
+        "ump_note_on_hex": "40904400f2af0000",
+        "ump_cc74_32bit_hex": "4000444ae1c3870d"
+      },
+      {
+        "time_s": 8.0668,
+        "note": 68,
+        "group": 0,
+        "ump_note_on_hex": "40904400dd2e0000",
+        "ump_cc74_32bit_hex": "4000444ae1c3870d"
+      }
+    ]
+  },
+  "ableton_link": {
+    "protocol": "Ableton Link + Link Audio",
+    "bpm": 112.0,
+    "quantum_beats": 4.0,
+    "link_audio_enabled": true,
+    "sync_tolerance_ms": 3.0,
+    "channels": [
+      "CardioSynth_Master_L",
+      "CardioSynth_Master_R",
+      "CardioSynth_Doppler_L",
+      "CardioSynth_Doppler_R"
+    ],
+    "usage_note": "Synchronize live SuperCollider / DAW peers via Ableton Link beat & phase clock."
+  },
+  "rave_ddsp": {
+    "rave_causal_latency_ms_est": 5.0,
+    "ddsp_realtime_latency_ms_est": 1.8,
+    "rave_latents_z": [
+      -0.44,
+      2.25,
+      0.96,
+      -0.2
+    ],
+    "ddsp_controls": {
+      "harmonic_tilt": 1.0,
+      "noise_mix": 0.789,
+      "vibrato_depth": 0.309
+    },
+    "osc_address": "/cardio/neural/rave_z"
+  },
+  "stage_dmx": {
+    "artnet_udp_port": 6454,
+    "cue_count": 11,
+    "cues": [
+      {
+        "time_s": 0.25,
+        "dmx_rgb": [
+          255,
+          51,
+          35
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e020000000006ffff33230000"
+      },
+      {
+        "time_s": 0.7679,
+        "dmx_rgb": [
+          255,
+          51,
+          35
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e040000000006ffff33230000"
+      },
+      {
+        "time_s": 1.2458,
+        "dmx_rgb": [
+          255,
+          51,
+          35
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e060000000006ffff33230000"
+      },
+      {
+        "time_s": 1.7566,
+        "dmx_rgb": [
+          255,
+          51,
+          35
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e080000000006ffff33230000"
+      },
+      {
+        "time_s": 2.2549,
+        "dmx_rgb": [
+          255,
+          51,
+          35
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e0a0000000006ffff33230000"
+      },
+      {
+        "time_s": 2.7436,
+        "dmx_rgb": [
+          255,
+          51,
+          35
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e0c0000000006ffff33230000"
+      },
+      {
+        "time_s": 3.2865,
+        "dmx_rgb": [
+          255,
+          51,
+          35
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e0f0000000006ffff33230000"
+      },
+      {
+        "time_s": 3.863,
+        "dmx_rgb": [
+          255,
+          51,
+          35
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e110000000006ffff33230000"
+      },
+      {
+        "time_s": 4.4399,
+        "dmx_rgb": [
+          255,
+          51,
+          35
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e130000000006ffff33230000"
+      },
+      {
+        "time_s": 5.0255,
+        "dmx_rgb": [
+          255,
+          51,
+          35
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e150000000006ffff33230000"
+      },
+      {
+        "time_s": 5.5623,
+        "dmx_rgb": [
+          255,
+          51,
+          35
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e170000000006ffff33230000"
+      }
+    ],
+    "hydra_sketch_path": "visuals/hydra_cardio_sketch.js",
+    "webxr_6dof_scene": {
+      "coordinate_frame": "inside_left_ventricle_origin",
+      "radius_m": 2.4,
+      "sources": [
+        {
+          "id": "aortic_outflow",
+          "xyz": [
+            1.4,
+            0.8,
+            -0.6
+          ],
+          "driver": "Track 3 Systolic Doppler"
+        },
+        {
+          "id": "mitral_inflow",
+          "xyz": [
+            -1.4,
+            0.5,
+            -0.4
+          ],
+          "driver": "Track 4 Diastolic Mitral"
+        },
+        {
+          "id": "carto_scar_ring",
+          "xyz": [
+            0.0,
+            0.0,
+            1.8
+          ],
+          "driver": "ATK 3D FOA Spatializer"
+        }
+      ]
+    }
+  },
+  "haptic_subpac": {
+    "stem": "haptic_subpac_30_160hz",
+    "path": "showcase/or_08_calcified_labyrinth/stem_haptic_subpac.wav",
+    "tactile_band_hz": [
+      25.0,
+      160.0
+    ],
+    "peak": 0.891,
+    "rms": 0.2057
+  }
+}

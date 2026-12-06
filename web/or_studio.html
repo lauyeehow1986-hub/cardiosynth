@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CardioSynth OR Studio — 6-Suite Operating Theatre Music &amp; Acoustic Simulator</title>
+  <title>CardioSynth OR Studio — 10-Suite Operating Theatre &amp; Cath-Lab Music &amp; Acoustic Simulator</title>
   <script src="coi-serviceworker.js"></script>
   <link rel="stylesheet" href="styles.css" />
   <style>
@@ -47,17 +47,53 @@
       border-color: #46c3e1;
       box-shadow: 0 0 0 1px #46c3e1;
     }
+    .tab-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+    .kitchen-sink-pill {
+      display: inline-block;
+      background: linear-gradient(90deg, #3a2b10, #2c1e0b);
+      border: 1px solid #f6c453;
+      color: #f6c453;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+    .feature-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 6px 0 8px 0;
+    }
+    .feature-tag {
+      font-size: 10px;
+      color: #cfe0f5;
+      background: #1c283a;
+      border: 1px solid #304766;
+      border-radius: 5px;
+      padding: 2px 7px;
+    }
+    .suite-actions {
+      flex-wrap: wrap;
+    }
   </style>
 </head>
 <body>
   <div class="banner">
-    <strong>Operating Theatre Music &amp; Acoustic Notice (Creative &amp; Educational — Non-Diagnostic):</strong>
-    All 6 stereo masters are calibrated to <code>44.1 kHz</code> 16-bit Stereo, <code>-16.0 LUFS</code>, with an IEC 60601-1-8 monitor alarm headroom notch (<code>-5.5 dB @ 2.65 kHz</code>, <code>Q=1.4</code>) so patient monitor alarms and surgical speech remain unmistakable.
+    <strong>Operating Theatre &amp; Cath-Lab Music &amp; Acoustic Notice (Creative &amp; Educational — Non-Diagnostic):</strong>
+    All 10 stereo masters are calibrated to <code>44.1 kHz</code> 16-bit Stereo, <code>-16.0 LUFS</code>, with an IEC 60601-1-8 monitor alarm headroom notch (<code>-5.5 dB @ 2.65 kHz</code>, <code>Q=1.4</code>) so patient monitor alarms and surgical speech remain unmistakable. Suites 7–10 also include 25–160 Hz SUBPAC haptic stems and Kitchen-Sink Control Bundles.
     &nbsp;|&nbsp; <a href="index.html">AudioWorklet Studio →</a>
     &nbsp;|&nbsp; <a href="showcase.html">Showcase Gallery →</a>
   </div>
 
-  <h1>OPERATING THEATRE 6-SUITE STEREO MUSIC PLAYER</h1>
+  <h1>OPERATING THEATRE &amp; CATH-LAB 10-SUITE STEREO MUSIC PLAYER</h1>
 
   <!-- 1. Clickable Suite Tabs (Zero Dropdowns) -->
   <div id="orSuiteTabs" class="suite-tabs" role="tablist" aria-label="Operating Theatre Suites"></div>
@@ -74,6 +110,8 @@
         <button id="btnHeroPlay" class="primary">▶ Play Selected Suite</button>
         <button id="btnHeroStop" class="danger">■ Stop</button>
         <a id="lnkHeroWav" class="btn-link" href="#" download>⬇ Download Stereo WAV</a>
+        <a id="lnkHeroHaptic" class="btn-link" href="#" download style="display: none;">⬇ Download SUBPAC Haptic WAV</a>
+        <a id="lnkHeroBundle" class="btn-link" href="#" target="_blank" style="display: none;">Kitchen-Sink Bundle JSON</a>
       </div>
     </div>
     <audio id="heroAudio" controls loop preload="metadata" style="width: 100%; margin-top: 8px;"></audio>
@@ -99,6 +137,10 @@
       <button id="btnSimHeartbeat">♥ S1–S2 Human Heartbeat (72 BPM)</button>
       <button id="btnSimDtbTick">⏱ 90-BPM DTB Chronometer</button>
       <button id="btnSimShockwave">⚡ Shockwave IVL Pulse</button>
+      <button id="btnSimCpbMaglev">⚙ CPB MagLev Heart-Lung Drone (3.2k RPM)</button>
+      <button id="btnSimCapno">💨 Ventilator ETCO2 Capnogram Breath</button>
+      <button id="btnSimRotablator">🌀 Rotablator 160k RPM Atherectomy Cue</button>
+      <button id="btnSimAdenosine" class="warn">⚡ Adenosine 12s SVT → Pause → Sinus Reset</button>
     </div>
     <div id="simStatus" class="telemetry" style="color: #f6c453;">Simulator Ready — click any clinical sound button to audition alongside the OR music.</div>
 
@@ -114,8 +156,8 @@
     </div>
   </div>
 
-  <!-- 4. All 6 Clickable OR Suite Cards -->
-  <h2>ALL 6 OPERATING THEATRE STEREO SUITES (CLICK ANY CARD TO PLAY)</h2>
+  <!-- 4. All 10 Clickable OR & Cath-Lab Suite Cards -->
+  <h2>ALL 10 OPERATING THEATRE &amp; CATH-LAB STEREO SUITES (CLICK ANY CARD TO PLAY)</h2>
   <div id="orDeckGrid" class="deck-grid">
     <div class="panel telemetry">Loading Operating Theatre stereo suites...</div>
   </div>

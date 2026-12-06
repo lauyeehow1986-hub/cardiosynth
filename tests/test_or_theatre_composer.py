@@ -1,4 +1,4 @@
-"""Verification tests for the Operating Theatre 5-Suite Stereo Composer & OR-Safety Auditor."""
+"""Verification tests for the Operating Theatre & Cath-Lab 10-Suite Stereo Composer & OR-Safety Auditor."""
 from __future__ import annotations
 
 import json
@@ -14,10 +14,20 @@ for p in (str(REPO_ROOT), str(REPO_ROOT / "scripts")):
 import or_theatre_composer as otc
 import serve_web_studio as sws
 
+KITCHEN_SINK_SUITES = (
+    "or_07_cpb_bypass_cathedral",
+    "or_08_calcified_labyrinth",
+    "or_09_twin_hearts_protocol",
+    "or_10_adenosine_horizon",
+)
+
 
 def test_all_or_suites_pass_safety_and_stereo_gates(tmp_path: Path):
-    assert len(otc.OR_SUITE_PRESETS) == 6
+    assert len(otc.OR_SUITE_PRESETS) == 10
     assert "or_06_watchers_of_the_abyss" in otc.OR_SUITE_PRESETS
+    for sid in KITCHEN_SINK_SUITES:
+        assert sid in otc.OR_SUITE_PRESETS
+
     for sid in otc.OR_SUITE_PRESETS:
         res = otc.compose_or_suite(sid, output_dir=tmp_path / sid, duration_sec=12.0, sample_rate=44100)
         wav_p = tmp_path / sid / "master_mix.wav"
@@ -31,9 +41,28 @@ def test_all_or_suites_pass_safety_and_stereo_gates(tmp_path: Path):
 
         audit = res["audit_or"]
         assert audit["passed"] is True, f"{sid} failed OR audit gates: {audit['gates']}"
+        assert len(audit["gates"]) == 8 and all(audit["gates"].values()), f"{sid} must pass all 8 OR-safe gates"
         assert audit["perceptual_gates_passed"] is True, f"{sid} failed ISO 532-1 perceptual gates"
         assert audit["aesthetics_4axis"]["is_outlier"] is False, f"{sid} flagged aesthetic outlier"
-        assert res["wav_sha256"] == json.loads(man_p.read_text(encoding="utf-8"))["wav_sha256"]
+        manifest = json.loads(man_p.read_text(encoding="utf-8"))
+        assert res["wav_sha256"] == manifest["wav_sha256"]
+
+        if sid in KITCHEN_SINK_SUITES:
+            haptic_p = tmp_path / sid / "stem_haptic_subpac.wav"
+            bundle_p = tmp_path / sid / "control_bundle_kitchen_sink.json"
+            assert haptic_p.exists(), f"Missing stem_haptic_subpac.wav for {sid}"
+            assert bundle_p.exists(), f"Missing control_bundle_kitchen_sink.json for {sid}"
+
+            with wave.open(str(haptic_p), "rb") as hwf:
+                assert hwf.getframerate() == 44100, f"{sid} haptic WAV must be 44.1 kHz"
+                assert hwf.getnframes() > 0, f"{sid} haptic WAV must have audio frames"
+
+            bundle = json.loads(bundle_p.read_text(encoding="utf-8"))
+            for key in ("genomics", "clinical_engine", "midi2_ump", "rave_ddsp", "stage_dmx"):
+                assert key in bundle and bundle[key], f"{sid} kitchen-sink bundle missing '{key}'"
+
+            features = manifest.get("kitchen_sink_features", [])
+            assert isinstance(features, list) and len(features) > 0, f"{sid} manifest missing kitchen_sink_features"
 
 
 def test_compose_or_suite_rejects_unknown_or_traversal_id(tmp_path: Path):

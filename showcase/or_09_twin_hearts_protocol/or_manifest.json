@@ -1,0 +1,73 @@
+{
+  "suite_id": "or_09_twin_hearts_protocol",
+  "title": "OR Suite 9: Twin Hearts Protocol (Transplant & Maternal-Fetal)",
+  "genre": "Polyrhythmic Ambient-Orchestral & 17-Segment Choir",
+  "surgical_phase": "Bi-Atrial Heart Transplant & High-Risk Obstetric-Cardiac OR",
+  "key": "Eb Maj / C Dorian",
+  "bpm": 80.0,
+  "duration_sec": 60.0,
+  "seed": 919,
+  "sample_rate": 44100,
+  "channels": 2,
+  "or_notch_db": -5.5,
+  "reverb_wet": 0.42,
+  "piece_fingerprint": "bd6d193bd7c714ad0e6bd8c6f47699dbfe6177f5cd1ed0dfcdc019368d256895",
+  "wav_sha256": "61678bb3d8bde9c550d4f58c82eee43f8fc707750b78ea7a2a7702c80cbb82e6",
+  "audit_or": {
+    "passed": true,
+    "gates": {
+      "or_gate_1_no_clipping": true,
+      "or_gate_2_low_dc_offset": true,
+      "or_gate_3_or_loudness_calibrated": true,
+      "or_gate_4_true_stereo_width": true,
+      "or_gate_5_iec_alarm_headroom": true,
+      "or_gate_6_anti_fatigue_smoothness": true,
+      "or_gate_7_crest_dynamism": true,
+      "or_gate_8_aesthetics_non_outlier": true
+    },
+    "perceptual_gates_passed": true,
+    "metrics": {
+      "sample_rate": 44100,
+      "channels": 2,
+      "peak": 0.6082,
+      "dc_offset": 0.000115,
+      "rms": 0.1335,
+      "lufs": -16.0,
+      "stereo_diff_rms": 0.1305,
+      "stereo_correlation": 0.5227,
+      "zwicker_loudness_sones": 2.173,
+      "sharpness_acum": 0.605,
+      "roughness_asper": 0.014,
+      "ear_peak_2_4khz_energy_ratio": 0.0005,
+      "crest_factor_db": 13.44,
+      "perceptual_backend": "mosqito_iso532_1"
+    },
+    "aesthetics_4axis": {
+      "backend": "calibrated_audiobox_proxy (install audiobox_aesthetics & fadtk for neural scoring)",
+      "axes_1_to_10": {
+        "PQ": 8.293,
+        "PC": 6.235,
+        "CE": 6.581,
+        "CU": 7.437
+      },
+      "is_outlier": false
+    }
+  },
+  "urls": {
+    "wav": "showcase/or_09_twin_hearts_protocol/master_mix.wav",
+    "png": "showcase/or_09_twin_hearts_protocol/or_visual.png",
+    "manifest": "showcase/or_09_twin_hearts_protocol/or_manifest.json",
+    "haptic_wav": "showcase/or_09_twin_hearts_protocol/stem_haptic_subpac.wav",
+    "kitchen_sink_bundle": "showcase/or_09_twin_hearts_protocol/control_bundle_kitchen_sink.json"
+  },
+  "kitchen_sink_features": [
+    "Double Heart 96:72 Bi-Atrial Polyrhythm",
+    "Maternal-Fetal 2:1 Phase Coupling",
+    "17-Segment LV GLS Polyphonic Choir",
+    "PV-Loop XY Vector + Swan-Ganz Pullback",
+    "TTN_DCM Genomics + Capnography",
+    "HeartMate3 LVAD + Mechanical Valve Sculpted",
+    "SonoBus Multi-Heart Ensemble + MIDI 2.0",
+    "SUBPAC Haptic + Art-Net DMX/WebXR"
+  ]
+}

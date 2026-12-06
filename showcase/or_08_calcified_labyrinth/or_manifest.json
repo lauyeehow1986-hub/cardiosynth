@@ -1,0 +1,73 @@
+{
+  "suite_id": "or_08_calcified_labyrinth",
+  "title": "OR Suite 8: Calcified Labyrinth (Rotablator, IVL & FFR Dawn)",
+  "genre": "Precision Cath-Lab Electronica & DICOM Wavetable",
+  "surgical_phase": "Complex Calcified Left-Main PCI & Atherectomy (Cath Lab)",
+  "key": "F# Min -> A Maj",
+  "bpm": 112.0,
+  "duration_sec": 60.0,
+  "seed": 808,
+  "sample_rate": 44100,
+  "channels": 2,
+  "or_notch_db": -5.5,
+  "reverb_wet": 0.36,
+  "piece_fingerprint": "007d633fa6c4e899bce9902b16eeacde0cf35468917b482e729284981caa2f82",
+  "wav_sha256": "47f1e5a6348a4209d89150c60eba68e8c2bb370eb9588e2ffd9d3132732d6c3b",
+  "audit_or": {
+    "passed": true,
+    "gates": {
+      "or_gate_1_no_clipping": true,
+      "or_gate_2_low_dc_offset": true,
+      "or_gate_3_or_loudness_calibrated": true,
+      "or_gate_4_true_stereo_width": true,
+      "or_gate_5_iec_alarm_headroom": true,
+      "or_gate_6_anti_fatigue_smoothness": true,
+      "or_gate_7_crest_dynamism": true,
+      "or_gate_8_aesthetics_non_outlier": true
+    },
+    "perceptual_gates_passed": true,
+    "metrics": {
+      "sample_rate": 44100,
+      "channels": 2,
+      "peak": 0.5149,
+      "dc_offset": 0.000852,
+      "rms": 0.1329,
+      "lufs": -16.0,
+      "stereo_diff_rms": 0.1018,
+      "stereo_correlation": 0.7072,
+      "zwicker_loudness_sones": 2.277,
+      "sharpness_acum": 0.595,
+      "roughness_asper": 0.022,
+      "ear_peak_2_4khz_energy_ratio": 0.0001,
+      "crest_factor_db": 12.32,
+      "perceptual_backend": "mosqito_iso532_1"
+    },
+    "aesthetics_4axis": {
+      "backend": "calibrated_audiobox_proxy (install audiobox_aesthetics & fadtk for neural scoring)",
+      "axes_1_to_10": {
+        "PQ": 8.169,
+        "PC": 6.268,
+        "CE": 6.307,
+        "CU": 7.238
+      },
+      "is_outlier": false
+    }
+  },
+  "urls": {
+    "wav": "showcase/or_08_calcified_labyrinth/master_mix.wav",
+    "png": "showcase/or_08_calcified_labyrinth/or_visual.png",
+    "manifest": "showcase/or_08_calcified_labyrinth/or_manifest.json",
+    "haptic_wav": "showcase/or_08_calcified_labyrinth/stem_haptic_subpac.wav",
+    "kitchen_sink_bundle": "showcase/or_08_calcified_labyrinth/control_bundle_kitchen_sink.json"
+  },
+  "kitchen_sink_features": [
+    "Rotablator + Shockwave IVL + Impella Sculpted",
+    "FFR/iFR Pullback & Agatston 640",
+    "PS3.15 DICOM CT HU + MRI Cine Wavetable",
+    "DeepCAC2 Severe Calcification Profile",
+    "LMNA_CONDUCTION Genomics",
+    "CARTO 3D Isochrones + Salience Mix",
+    "openCARP CellML + MIDI 2.0 + RAVE/DDSP",
+    "SUBPAC Haptic + Art-Net DMX/WebXR"
+  ]
+}

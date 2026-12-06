@@ -38,6 +38,7 @@ _SCRIPTS_DIR = str(Path(__file__).resolve().parent)
 if _SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, _SCRIPTS_DIR)
 
+import kitchen_sink_or_tracks as ks          # noqa: E402
 import p3_stage_haptics_aesthetics as p3  # noqa: E402
 import psychoacoustic_qa as pqa            # noqa: E402
 
@@ -203,6 +204,8 @@ OR_SUITE_PRESETS: dict[str, dict[str, Any]] = {
         "pad_cutoff_hz": 1580.0,
     },
 }
+
+OR_SUITE_PRESETS.update(ks.KITCHEN_SINK_PRESETS)
 
 
 def _midi_to_hz(midi: float) -> float:
@@ -839,7 +842,13 @@ def compose_or_suite(
     out_dir = Path(output_dir) if output_dir is not None else (_REPO_ROOT / "showcase" / suite_id)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    raw_stereo = _synthesize_or_raw_stereo(preset, eff_dur, eff_seed, sample_rate, eff_wet)
+    ks_bundle: dict[str, Any] | None = None
+    if ks.is_kitchen_sink_suite(suite_id):
+        raw_stereo, ks_bundle, _ = ks.build_kitchen_sink_suite(
+            preset, eff_dur, eff_seed, sample_rate, eff_wet, out_dir, _stereo_schroeder_reverb
+        )
+    else:
+        raw_stereo = _synthesize_or_raw_stereo(preset, eff_dur, eff_seed, sample_rate, eff_wet)
     mastered, lufs_val = _apply_or_safety_master(
         raw_stereo,
         sample_rate,
@@ -878,6 +887,18 @@ def compose_or_suite(
     has_png = _render_or_visual_png(wav_path, png_path, preset, piece_fp, audit)
 
     rel_base = f"showcase/{suite_id}"
+    urls: dict[str, Any] = {
+        "wav": f"{rel_base}/master_mix.wav",
+        "png": f"{rel_base}/or_visual.png" if has_png else None,
+        "manifest": f"{rel_base}/or_manifest.json",
+    }
+    if ks_bundle is not None:
+        (out_dir / "control_bundle_kitchen_sink.json").write_text(
+            json.dumps(ks_bundle, indent=2), encoding="utf-8"
+        )
+        urls["haptic_wav"] = f"{rel_base}/stem_haptic_subpac.wav"
+        urls["kitchen_sink_bundle"] = f"{rel_base}/control_bundle_kitchen_sink.json"
+
     manifest: dict[str, Any] = {
         "suite_id": suite_id,
         "title": preset["title"],
@@ -894,12 +915,10 @@ def compose_or_suite(
         "piece_fingerprint": piece_fp,
         "wav_sha256": wav_sha256,
         "audit_or": audit,
-        "urls": {
-            "wav": f"{rel_base}/master_mix.wav",
-            "png": f"{rel_base}/or_visual.png" if has_png else None,
-            "manifest": f"{rel_base}/or_manifest.json",
-        },
+        "urls": urls,
     }
+    if ks_bundle is not None:
+        manifest["kitchen_sink_features"] = list(preset.get("kitchen_sink_features", []))
     (out_dir / "or_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 
     gates_md = "\n".join(f"- `{k}`: {'PASS' if v else 'FAIL'}" for k, v in audit["gates"].items())
@@ -925,6 +944,15 @@ def compose_or_suite(
 - **4-Axis Aesthetics (PQ / PC / CE / CU):** `{ax['PQ']} / {ax['PC']} / {ax['CE']} / {ax['CU']}` (`is_outlier: {audit['aesthetics_4axis']['is_outlier']}`)
 
 {gates_md}
+"""
+    if ks_bundle is not None:
+        feat_md = "\n".join(f"- {f}" for f in preset.get("kitchen_sink_features", []))
+        readme_md += f"""
+## Kitchen-Sink Clinical, Genomic & Studio Fusion
+{feat_md}
+
+- **SUBPAC Tactile Haptic Stem (30–160 Hz):** `stem_haptic_subpac.wav`
+- **Structured Control Bundle:** `control_bundle_kitchen_sink.json`
 """
     (out_dir / "README_PIECE.md").write_text(readme_md, encoding="utf-8")
     return manifest

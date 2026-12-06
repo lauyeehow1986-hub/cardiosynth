@@ -22,14 +22,14 @@
 
 ![Waveform and Spectrogram Showcase](showcase/piece_01_kcnq1_cathlab/showcase_visual.png)
 
-- **Listen locally:** Run `python scripts/serve_web_studio.py` and open `http://127.0.0.1:8080/showcase.html` (Showcase Pieces), `http://127.0.0.1:8080/or_studio.html` (Operating Theatre 6-Suite Stereo Studio & Golden Deck), or `http://127.0.0.1:8080/index.html` (Live AudioWorklet Studio).
+- **Listen locally:** Run `python scripts/serve_web_studio.py` and open `http://127.0.0.1:8080/showcase.html` (Showcase Pieces), `http://127.0.0.1:8080/or_studio.html` (Operating Theatre & Cath-Lab 10-Suite Stereo Studio & Golden Deck), or `http://127.0.0.1:8080/index.html` (Live AudioWorklet Studio).
 - **Artifacts included:** `master_mix.wav`, 6 segregated stems, a dedicated **25–160 Hz SUBPAC vibrotactile haptic stem** (`stem_haptic_subpac.wav`), a procedural **1 Hz Shockwave IVL** cue, full **OSC 1.0 / MPE RP-53 / MIDI 2.0 UMP / Art-Net DMX** control bundles, and a verified **10/10 Psychoacoustic QA** report.
 
 ---
 
-## Operating Theatre Stereo Suites (6 Modern OR-Safe 44.1 kHz Masters)
+## Operating Theatre & Cath-Lab Stereo Suites (10 Modern OR-Safe 44.1 kHz Masters)
 
-Composed via `web/or_studio.html` (`scripts/or_theatre_composer.py`) at **44.1 kHz 16-bit Stereo**, leveled to **`-16.0 LUFS`**, and carved with a **`-5.5 dB @ 2.65 kHz` (`Q=1.4`) IEC 60601-1-8 monitor alarm headroom notch** so patient alarms and surgical speech remain clear. Also includes the live **Golden Anthem Tribute (`123 BPM · E Minor`)** 4-layer synth and local `.mp3`/`.wav`/`.mid` player.
+Composed via `web/or_studio.html` (`scripts/or_theatre_composer.py` & `scripts/kitchen_sink_or_tracks.py`) at **44.1 kHz 16-bit Stereo**, leveled to **`-16.0 LUFS`**, and carved with a **`-5.5 dB @ 2.65 kHz` (`Q=1.4`) IEC 60601-1-8 monitor alarm headroom notch** so patient alarms and surgical speech remain clear. Suites 7–10 add full **Kitchen-Sink** clinical, genomic, DICOM wavetable, MIDI 2.0/Link/RAVE-DDSP, SUBPAC haptic stems (`stem_haptic_subpac.wav`), and Art-Net DMX/WebXR control bundles (`control_bundle_kitchen_sink.json`). Also includes the live **Golden Anthem Tribute (`123 BPM · E Minor`)** 4-layer synth and local `.mp3`/`.wav`/`.mid` player.
 
 | Suite | Style & Surgical Phase | Key / BPM | SHA-256 Piece Fingerprint | 8-Gate OR Safety & Zwicker QA | 4-Axis Aesthetics (PQ / PC / CE / CU) |
 |---|---|---|---|---|---|
@@ -39,6 +39,10 @@ Composed via `web/or_studio.html` (`scripts/or_theatre_composer.py`) at **44.1 k
 | **[OR Suite 4: Nordic Pulse](showcase/or_04_nordic_pulse/README_PIECE.md)** | Cinematic Synthwave & Cello Pad · Endurance | `C Min / Eb Maj` · `88` | `e52b22835609e0db4ec138bcc69c40c57b72c1427f2304ca9359fb658da3043d` | **8/8 PASS** (`-16.0 LUFS`, Diff `0.0812`, Corr `0.7940`, 2–4 kHz `0.00%`, `2.246 sones`, `0.006 asper`) | `8.137 / 5.967 / 6.187 / 7.162` |
 | **[OR Suite 5: Golden Meridian](showcase/or_05_golden_meridian/README_PIECE.md)** | K-Pop-Inspired Synth-Pop · Closure & Uplift | `E Min / G Maj` · `123` | `3886a7a547282f07962c54369c648671ac1af75c4788c35d37f06d9f26ed4c1a` | **8/8 PASS** (`-16.0 LUFS`, Diff `0.0794`, Corr `0.8021`, 2–4 kHz `0.01%`, `2.561 sones`, `0.013 asper`) | `8.015 / 5.829 / 6.393 / 7.204` |
 | **[OR Suite 6: Watchers of the Abyss (DTB 90 — For the Human Heart)](showcase/or_06_watchers_of_the_abyss/README_PIECE.md)** | Cinematic Orchestral-Electronic & 90-BPM Chronometer · Code STEMI / DTB < 90 min | `D Min → D Maj` · `90` | `7ef94b50514cf4df57d9738ba71af6675835539cc4f6e2a8d73dd7fa0f93f130` | **8/8 PASS** (`-16.0 LUFS`, Diff `0.1463`, Corr `0.3263`, 2–4 kHz `0.01%`, `1.891 sones`, `0.009 asper`) | `8.057 / 6.122 / 6.122 / 7.090` |
+| **[OR Suite 7: Bypass Cathedral (5-Act CPB & 4D Flow)](showcase/or_07_cpb_bypass_cathedral/README_PIECE.md)** | Cinematic Choral-Electronic & CPB Macro-Arc · Open-Heart Cardiopulmonary Bypass (Sternotomy -> Cross-Clamp -> Rewarm -> Sinus Wean) | `G Min -> G Maj` · `72` | `5c577e52dddddc97577f489a67910048417407822d9e95572bd9f6edec1714ce` | **8/8 PASS** (`-16.0 LUFS`, Diff `0.1169`, Corr `0.5847`, 2–4 kHz ratio `0.0017`, `2.452 sones`, `0.005 asper`) | `8.338 / 6.234 / 6.231 / 7.284` |
+| **[OR Suite 8: Calcified Labyrinth (Rotablator, IVL & FFR Dawn)](showcase/or_08_calcified_labyrinth/README_PIECE.md)** | Precision Cath-Lab Electronica & DICOM Wavetable · Complex Calcified Left-Main PCI & Atherectomy (Cath Lab) | `F# Min -> A Maj` · `112` | `007d633fa6c4e899bce9902b16eeacde0cf35468917b482e729284981caa2f82` | **8/8 PASS** (`-16.0 LUFS`, Diff `0.1018`, Corr `0.7072`, 2–4 kHz ratio `0.0001`, `2.277 sones`, `0.022 asper`) | `8.169 / 6.268 / 6.307 / 7.238` |
+| **[OR Suite 9: Twin Hearts Protocol (Transplant & Maternal-Fetal)](showcase/or_09_twin_hearts_protocol/README_PIECE.md)** | Polyrhythmic Ambient-Orchestral & 17-Segment Choir · Bi-Atrial Heart Transplant & High-Risk Obstetric-Cardiac OR | `Eb Maj / C Dorian` · `80` | `bd6d193bd7c714ad0e6bd8c6f47699dbfe6177f5cd1ed0dfcdc019368d256895` | **8/8 PASS** (`-16.0 LUFS`, Diff `0.1305`, Corr `0.5227`, 2–4 kHz ratio `0.0005`, `2.173 sones`, `0.014 asper`) | `8.293 / 6.235 / 6.581 / 7.437` |
+| **[OR Suite 10: Adenosine Horizon (SVT Reset & Epinephrine Dawn)](showcase/or_10_adenosine_horizon/README_PIECE.md)** | Kinetic EP-Lab Synthwave & Pharmacology FX Arc · EP Lab Ablation, Adenosine AV Reset & Pharmacologic Dawn | `B Min -> D Maj` · `132` | `1c51f5f87aa1cf7627dc21869e79c0f0aeb01f99eaf4d3fd805d7910ab478a5a` | **8/8 PASS** (`-16.0 LUFS`, Diff `0.1417`, Corr `0.4103`, 2–4 kHz ratio `0.0006`, `2.577 sones`, `0.011 asper`) | `8.325 / 6.548 / 6.566 / 7.445` |
 
 ---
 

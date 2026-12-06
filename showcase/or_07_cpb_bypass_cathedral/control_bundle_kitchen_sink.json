@@ -1,0 +1,567 @@
+{
+  "suite_id": "or_07_cpb_bypass_cathedral",
+  "genomics": {
+    "label": "SCN5A (Brugada / LQT3 \u2014 Nav1.5 sodium channel)",
+    "category": "human_channelopathy",
+    "length_bp": 54,
+    "gc_content_pct": 57.41,
+    "spectral_brightness_hz": 2257.5,
+    "derived_scale_intervals": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      7,
+      10
+    ],
+    "codon_rhythm_mask": [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0
+    ],
+    "protein_20tone_model": {
+      "amino_acid_sequence": "MANFLLPRGTSSFRRFTR",
+      "vibrational_hz_sequence": [
+        233.08,
+        493.88,
+        311.13,
+        207.65,
+        329.63,
+        329.63,
+        440.0,
+        196.0,
+        523.25,
+        392.0,
+        466.16,
+        466.16,
+        207.65,
+        196.0,
+        196.0,
+        207.65,
+        392.0,
+        196.0
+      ],
+      "mutation_count": 0,
+      "mutations": []
+    },
+    "phenotype_overrides": {
+      "rhythm": "ventricular_tachycardia",
+      "st_deviation_mv": 0.28,
+      "qtc_ms": 485.0,
+      "root_midi": 45
+    },
+    "genomic_fingerprint": "41ccda086516d474"
+  },
+  "clinical_engine": {
+    "cpb_5act_arc": {
+      "schema": "cpb_5act_v4",
+      "total_duration_sec": 60.0,
+      "cooling_target_c": 28.0,
+      "acts": [
+        {
+          "act": 1,
+          "name": "Sternotomy, Cannulation & Hypothermic Cooling",
+          "duration_s": 12.0,
+          "circulation": "native_series",
+          "temp_c": [
+            36.8,
+            28.0
+          ],
+          "cooling_rate_c_per_min": 1.0,
+          "rhythm": "normal_rsa",
+          "bpm_sweep": [
+            74.0,
+            44.0
+          ],
+          "tracks_active": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9
+          ],
+          "devices": [
+            "sternal_saw",
+            "bovie_cautery",
+            "surgical_suction"
+          ],
+          "musical_note": "Downward LPF sweep and slowing heart rate as core temp drops 0.5-1.5 C/min."
+        },
+        {
+          "act": 2,
+          "name": "Aortic Cross-Clamp & Cardioplegic Asystole (The Stopped Heart)",
+          "duration_s": 12.0,
+          "circulation": "total_cpb_series",
+          "temp_c": [
+            28.0,
+            28.0
+          ],
+          "rhythm": "asystole_cpb",
+          "bpm_sweep": [
+            0.0,
+            0.0
+          ],
+          "tracks_active": [
+            6,
+            8
+          ],
+          "devices": [
+            "cpb_heart_lung"
+          ],
+          "musical_note": "Native Tracks 1-5 drop to complete silence; Track 8 CPB pump & oxygenator carry the piece."
+        },
+        {
+          "act": 3,
+          "name": "Rewarming (0.3-0.5 C/min) & De-Airing",
+          "duration_s": 12.0,
+          "circulation": "total_cpb_series",
+          "temp_c": [
+            28.0,
+            36.5
+          ],
+          "rewarm_rate_c_per_min": 0.4,
+          "rhythm": "asystole_cpb",
+          "bpm_sweep": [
+            0.0,
+            20.0
+          ],
+          "tracks_active": [
+            6,
+            7,
+            8
+          ],
+          "devices": [
+            "cpb_heart_lung",
+            "surgical_suction"
+          ],
+          "musical_note": "Slow brightening filter arc with micro-bubble granular crackles during de-airing."
+        },
+        {
+          "act": 4,
+          "name": "Cross-Clamp Off, Reperfusion VF & Internal Defibrillation",
+          "duration_s": 12.0,
+          "circulation": "partial_cpb_parallel",
+          "temp_c": [
+            36.5,
+            36.8
+          ],
+          "rhythm": "torsades_de_pointes",
+          "bpm_sweep": [
+            185.0,
+            76.0
+          ],
+          "tracks_active": [
+            1,
+            3,
+            6,
+            7,
+            8
+          ],
+          "devices": [
+            "icd_shock",
+            "pacemaker_spike",
+            "cpb_heart_lung"
+          ],
+          "musical_note": "Chaotic reperfusion electrical storm resolved by internal shock & epicardial pacing."
+        },
+        {
+          "act": 5,
+          "name": "Lung Reinflation, Weaning Off Bypass & Native Sinus Restoration",
+          "duration_s": 12.0,
+          "circulation": "native_series_restored",
+          "temp_c": [
+            36.8,
+            36.8
+          ],
+          "rhythm": "normal_rsa",
+          "bpm_sweep": [
+            76.0,
+            72.0
+          ],
+          "tracks_active": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            9
+          ],
+          "devices": [
+            "mechanical_valve",
+            "pulse_ox_spo2"
+          ],
+          "musical_note": "Ventilator sighs (30 cmH2O) re-enter on Track 9 as Track 8 CPB fades to native Doppler flow."
+        }
+      ]
+    },
+    "flow_4d_mri": {
+      "vorticity_s_inv": -42.0,
+      "vortex_direction": "clockwise_left_spin",
+      "leslie_rotary_hz": 5.25,
+      "helicity_spiral_depth": 0.617,
+      "wss_brightness_hz": 2360.0,
+      "tke_granular_density_hz": 65.2
+    },
+    "simvascular_flow": {
+      "simulator": "SimVascular_CFD",
+      "stroke_volume_ml": 93.53,
+      "peak_flow_ml_s": 408.25,
+      "peak_velocity_m_s": 0.907,
+      "mean_pressure_mmhg": 94.9,
+      "reynolds_number": 6592.6,
+      "doppler_filter_q": 0.8
+    },
+    "ventilator_capnography": {
+      "mode": "rosc_surge",
+      "resp_rate_bpm": 14.0,
+      "etco2_mmhg": 38.0,
+      "base_hz": 164.1
+    },
+    "salience_mix": {
+      "acute_event": "cpb_stopped_heart",
+      "gains": {
+        "g1_ventricular": 0.0,
+        "g2_atrial": 0.0,
+        "g3_systolic": 0.0,
+        "g4_diastolic": 0.0,
+        "g5_pcg": 0.0,
+        "g6_pad": 0.52,
+        "g7_devices": 0.55,
+        "g8_mcs": 0.85,
+        "g9_ventilator": 0.42
+      }
+    },
+    "iec_auditory_icon": {
+      "standard": "IEC 60601-1-8:2006/Amd 2:2020 (Educational Simulation Mode)",
+      "category": "perfusion",
+      "priority": "medium",
+      "fundamental_hz": 220.0,
+      "harmonic_count": 6,
+      "wav_path": null,
+      "rms": 0.2011
+    },
+    "devices_sculpted": [
+      "cpb_heart_lung",
+      "sternal_saw",
+      "icd_shock",
+      "mechanical_valve"
+    ]
+  },
+  "midi2_ump": {
+    "protocol": "MIDI 2.0 UMP (M2-104-UM / Network MIDI 2.0 UDP)",
+    "mdns_service": "_midi2._udp.local.",
+    "packet_count": 72,
+    "packets_sample": [
+      {
+        "time_s": 0.25,
+        "note": 67,
+        "group": 0,
+        "ump_note_on_hex": "40904300d0610000",
+        "ump_cc74_32bit_hex": "4000434affffffff"
+      },
+      {
+        "time_s": 1.0436,
+        "note": 76,
+        "group": 0,
+        "ump_note_on_hex": "40904c00d22c0000",
+        "ump_cc74_32bit_hex": "40004c4affffffff"
+      },
+      {
+        "time_s": 1.8028,
+        "note": 77,
+        "group": 0,
+        "ump_note_on_hex": "40904d00d0a30000",
+        "ump_cc74_32bit_hex": "40004d4affffffff"
+      },
+      {
+        "time_s": 2.5881,
+        "note": 76,
+        "group": 0,
+        "ump_note_on_hex": "40904c00e3120000",
+        "ump_cc74_32bit_hex": "40004c4affffffff"
+      },
+      {
+        "time_s": 3.4164,
+        "note": 76,
+        "group": 0,
+        "ump_note_on_hex": "40904c00cac00000",
+        "ump_cc74_32bit_hex": "40004c4affffffff"
+      },
+      {
+        "time_s": 4.3168,
+        "note": 74,
+        "group": 0,
+        "ump_note_on_hex": "40904a00cb010000",
+        "ump_cc74_32bit_hex": "40004a4affffffff"
+      },
+      {
+        "time_s": 5.2119,
+        "note": 77,
+        "group": 0,
+        "ump_note_on_hex": "40904d00e2d00000",
+        "ump_cc74_32bit_hex": "40004d4affffffff"
+      },
+      {
+        "time_s": 6.042,
+        "note": 67,
+        "group": 0,
+        "ump_note_on_hex": "40904300d22c0000",
+        "ump_cc74_32bit_hex": "4000434affffffff"
+      },
+      {
+        "time_s": 6.8017,
+        "note": 76,
+        "group": 0,
+        "ump_note_on_hex": "40904c00d1680000",
+        "ump_cc74_32bit_hex": "40004c4affffffff"
+      },
+      {
+        "time_s": 7.5725,
+        "note": 74,
+        "group": 0,
+        "ump_note_on_hex": "40904a00e3d60000",
+        "ump_cc74_32bit_hex": "40004a4affffffff"
+      },
+      {
+        "time_s": 8.3851,
+        "note": 76,
+        "group": 0,
+        "ump_note_on_hex": "40904c00cbc60000",
+        "ump_cc74_32bit_hex": "40004c4affffffff"
+      },
+      {
+        "time_s": 9.2667,
+        "note": 72,
+        "group": 0,
+        "ump_note_on_hex": "40904800cb840000",
+        "ump_cc74_32bit_hex": "4000484affffffff"
+      },
+      {
+        "time_s": 10.1504,
+        "note": 70,
+        "group": 0,
+        "ump_note_on_hex": "40904600e24d0000",
+        "ump_cc74_32bit_hex": "4000464affffffff"
+      },
+      {
+        "time_s": 10.9914,
+        "note": 72,
+        "group": 0,
+        "ump_note_on_hex": "40904800d1680000",
+        "ump_cc74_32bit_hex": "4000484affffffff"
+      },
+      {
+        "time_s": 11.7634,
+        "note": 72,
+        "group": 0,
+        "ump_note_on_hex": "40904800d22c0000",
+        "ump_cc74_32bit_hex": "4000484affffffff"
+      },
+      {
+        "time_s": 12.5211,
+        "note": 70,
+        "group": 0,
+        "ump_note_on_hex": "40904600e4dc0000",
+        "ump_cc74_32bit_hex": "4000464affffffff"
+      }
+    ]
+  },
+  "ableton_link": {
+    "protocol": "Ableton Link + Link Audio",
+    "bpm": 72.0,
+    "quantum_beats": 4.0,
+    "link_audio_enabled": true,
+    "sync_tolerance_ms": 3.0,
+    "channels": [
+      "CardioSynth_Master_L",
+      "CardioSynth_Master_R",
+      "CardioSynth_Doppler_L",
+      "CardioSynth_Doppler_R"
+    ],
+    "usage_note": "Synchronize live SuperCollider / DAW peers via Ableton Link beat & phase clock."
+  },
+  "rave_ddsp": {
+    "rave_causal_latency_ms_est": 5.0,
+    "ddsp_realtime_latency_ms_est": 1.8,
+    "rave_latents_z": [
+      0.12,
+      3.0,
+      0.4,
+      0.0
+    ],
+    "ddsp_controls": {
+      "harmonic_tilt": 1.0,
+      "noise_mix": 0.95,
+      "vibrato_depth": 0.436
+    },
+    "osc_address": "/cardio/neural/rave_z"
+  },
+  "stage_dmx": {
+    "artnet_udp_port": 6454,
+    "cue_count": 10,
+    "cues": [
+      {
+        "time_s": 0.25,
+        "dmx_rgb": [
+          255,
+          51,
+          35
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e020000000006ffff33230000"
+      },
+      {
+        "time_s": 1.0436,
+        "dmx_rgb": [
+          255,
+          51,
+          35
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e040000000006ffff33230000"
+      },
+      {
+        "time_s": 1.8028,
+        "dmx_rgb": [
+          255,
+          51,
+          35
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e060000000006ffff33230000"
+      },
+      {
+        "time_s": 2.5881,
+        "dmx_rgb": [
+          255,
+          51,
+          35
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e080000000006ffff33230000"
+      },
+      {
+        "time_s": 3.4164,
+        "dmx_rgb": [
+          255,
+          51,
+          35
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e0a0000000006ffff33230000"
+      },
+      {
+        "time_s": 4.3168,
+        "dmx_rgb": [
+          255,
+          51,
+          35
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e0d0000000006ffff33230000"
+      },
+      {
+        "time_s": 5.2119,
+        "dmx_rgb": [
+          255,
+          51,
+          35
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e0f0000000006ffff33230000"
+      },
+      {
+        "time_s": 6.042,
+        "dmx_rgb": [
+          255,
+          51,
+          35
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e120000000006ffff33230000"
+      },
+      {
+        "time_s": 6.8017,
+        "dmx_rgb": [
+          255,
+          51,
+          35
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e150000000006ffff33230000"
+      },
+      {
+        "time_s": 7.5725,
+        "dmx_rgb": [
+          255,
+          51,
+          35
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e170000000006ffff33230000"
+      }
+    ],
+    "hydra_sketch_path": "visuals/hydra_cardio_sketch.js",
+    "webxr_6dof_scene": {
+      "coordinate_frame": "inside_left_ventricle_origin",
+      "radius_m": 2.4,
+      "sources": [
+        {
+          "id": "aortic_outflow",
+          "xyz": [
+            1.4,
+            0.8,
+            -0.6
+          ],
+          "driver": "Track 3 Systolic Doppler"
+        },
+        {
+          "id": "mitral_inflow",
+          "xyz": [
+            -1.4,
+            0.5,
+            -0.4
+          ],
+          "driver": "Track 4 Diastolic Mitral"
+        },
+        {
+          "id": "carto_scar_ring",
+          "xyz": [
+            0.0,
+            0.0,
+            1.8
+          ],
+          "driver": "ATK 3D FOA Spatializer"
+        }
+      ]
+    }
+  },
+  "haptic_subpac": {
+    "stem": "haptic_subpac_30_160hz",
+    "path": "showcase/or_07_cpb_bypass_cathedral/stem_haptic_subpac.wav",
+    "tactile_band_hz": [
+      25.0,
+      160.0
+    ],
+    "peak": 0.891,
+    "rms": 0.19
+  }
+}

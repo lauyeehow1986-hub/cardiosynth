@@ -1,0 +1,582 @@
+{
+  "suite_id": "or_10_adenosine_horizon",
+  "genomics": {
+    "label": "Coxsackievirus B3 (Cardiotropic Enterovirus Myocarditis Strain)",
+    "category": "viral_myocarditis_strain",
+    "length_bp": 54,
+    "gc_content_pct": 57.41,
+    "spectral_brightness_hz": 2257.5,
+    "derived_scale_intervals": [
+      0,
+      2,
+      4,
+      5,
+      7,
+      9,
+      10
+    ],
+    "codon_rhythm_mask": [
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "protein_20tone_model": {
+      "amino_acid_sequence": "LKQPVG*SHPQAHWALAL",
+      "vibrational_hz_sequence": [
+        329.63,
+        261.63,
+        277.18,
+        440.0,
+        415.3,
+        523.25,
+        466.16,
+        220.0,
+        440.0,
+        277.18,
+        493.88,
+        220.0,
+        174.61,
+        493.88,
+        329.63,
+        493.88,
+        329.63
+      ],
+      "mutation_count": 0,
+      "mutations": []
+    },
+    "phenotype_overrides": {
+      "rhythm": "atrial_fibrillation",
+      "st_deviation_mv": 0.22,
+      "reynolds_number": 3100.0,
+      "root_midi": 47
+    },
+    "genomic_fingerprint": "7515fc61ea3d7baf"
+  },
+  "clinical_engine": {
+    "pharmacology_boluses": {
+      "adenosine": {
+        "drug": "adenosine",
+        "onset_s": 1.5,
+        "pause_duration_s": 12.0,
+        "av_block_asystole": true,
+        "post_bolus_bpm": 72.0,
+        "musical_effect": "Sudden 12 s AV-nodal breakdown silence (Track 6 pad floats alone) -> clean sinus snapback."
+      },
+      "esmolol": {
+        "drug": "esmolol",
+        "target_bpm": 95.03999999999999,
+        "lpf_damp_hz": 1250.0,
+        "pvc_probability": 0.02,
+        "musical_effect": "Smooth beta-blocker ritardando, warmed low-pass filter, stabilized sinus rhythm."
+      },
+      "epinephrine": {
+        "drug": "epinephrine",
+        "target_bpm": 110.2,
+        "ees_boost": 1.55,
+        "pvc_probability": 0.28,
+        "musical_effect": "Accelerando, sharper FM sidebands, higher Markov entropy, increased ectopic syncopation."
+      }
+    },
+    "pericardial_profile": {
+      "condition": "tamponade_pulsus_paradoxus",
+      "name": "Cardiac Tamponade (Pulsus Paradoxus >10 mmHg Inspiratory Drop)",
+      "inspiratory_systolic_drop_pct": 38.0,
+      "electrical_alternans": true
+    },
+    "carto_3d_isochrones": {
+      "schema": "carto_3d_lat_v4",
+      "scar_nodes": [
+        4,
+        9
+      ],
+      "spatial_nodes": [
+        {
+          "node": 0,
+          "azimuth_deg": -180.0,
+          "elevation_deg": 0.0,
+          "is_scar": false,
+          "lat_ms": 0.0,
+          "gain": 0.85
+        },
+        {
+          "node": 1,
+          "azimuth_deg": -150.0,
+          "elevation_deg": 12.0,
+          "is_scar": false,
+          "lat_ms": 14.5,
+          "gain": 0.85
+        },
+        {
+          "node": 2,
+          "azimuth_deg": -120.0,
+          "elevation_deg": 21.0,
+          "is_scar": false,
+          "lat_ms": 29.0,
+          "gain": 0.85
+        },
+        {
+          "node": 3,
+          "azimuth_deg": -90.0,
+          "elevation_deg": 24.9,
+          "is_scar": false,
+          "lat_ms": 43.5,
+          "gain": 0.85
+        },
+        {
+          "node": 4,
+          "azimuth_deg": -60.0,
+          "elevation_deg": 22.7,
+          "is_scar": true,
+          "lat_ms": null,
+          "gain": 0.0
+        },
+        {
+          "node": 5,
+          "azimuth_deg": -30.0,
+          "elevation_deg": 15.0,
+          "is_scar": false,
+          "lat_ms": 100.5,
+          "gain": 0.85
+        },
+        {
+          "node": 6,
+          "azimuth_deg": 0.0,
+          "elevation_deg": 3.5,
+          "is_scar": false,
+          "lat_ms": 87.0,
+          "gain": 0.85
+        },
+        {
+          "node": 7,
+          "azimuth_deg": 30.0,
+          "elevation_deg": -8.8,
+          "is_scar": false,
+          "lat_ms": 101.5,
+          "gain": 0.85
+        },
+        {
+          "node": 8,
+          "azimuth_deg": 60.0,
+          "elevation_deg": -18.9,
+          "is_scar": false,
+          "lat_ms": 116.0,
+          "gain": 0.85
+        },
+        {
+          "node": 9,
+          "azimuth_deg": 90.0,
+          "elevation_deg": -24.4,
+          "is_scar": true,
+          "lat_ms": null,
+          "gain": 0.0
+        },
+        {
+          "node": 10,
+          "azimuth_deg": 120.0,
+          "elevation_deg": -24.0,
+          "is_scar": false,
+          "lat_ms": 173.0,
+          "gain": 0.85
+        },
+        {
+          "node": 11,
+          "azimuth_deg": 150.0,
+          "elevation_deg": -17.6,
+          "is_scar": false,
+          "lat_ms": 159.5,
+          "gain": 0.85
+        }
+      ]
+    },
+    "salience_mix_pause": {
+      "acute_event": "adenosine_pause",
+      "gains": {
+        "g1_ventricular": 0.0,
+        "g2_atrial": 0.45,
+        "g3_systolic": 0.0,
+        "g4_diastolic": 0.0,
+        "g5_pcg": 0.0,
+        "g6_pad": 0.68,
+        "g7_devices": 0.55,
+        "g8_mcs": 0.45,
+        "g9_ventilator": 0.42
+      }
+    },
+    "dicom_ps315_deid": {
+      "us": {
+        "ps315_status": "deidentified",
+        "modality": "US",
+        "source_sha256_prefix": "c7dc50695a91c4da",
+        "output_path": "us_deid.dcm",
+        "burned_in_risk_detected": true,
+        "pixel_banners_masked": true,
+        "uids_remapped": true,
+        "transfer_syntax_out": "1.2.840.10008.1.2.1"
+      }
+    },
+    "dicom_echo_doppler": {
+      "modality": "US",
+      "backend": "pydicom",
+      "region_data_type": 3,
+      "region_label": "PW Spectral Doppler",
+      "burned_in_phi_warning": true,
+      "duration_s": 2.032,
+      "peak_velocity_m_s": 1.17,
+      "estimated_doppler_shift_hz": 3669.3,
+      "pw_aliasing_likely": false,
+      "wavetable_size": 256
+    },
+    "ventilator_capnography": {
+      "mode": "normal",
+      "resp_rate_bpm": 15.0,
+      "etco2_mmhg": 37.0,
+      "base_hz": 160.9
+    },
+    "iec_auditory_icon": {
+      "standard": "IEC 60601-1-8:2006/Amd 2:2020 (Educational Simulation Mode)",
+      "category": "cardiovascular",
+      "priority": "high",
+      "fundamental_hz": 261.63,
+      "harmonic_count": 6,
+      "wav_path": null,
+      "rms": 0.172
+    },
+    "devices_sculpted": [
+      "pacemaker_spike",
+      "pulse_ox_spo2",
+      "icd_shock"
+    ]
+  },
+  "midi2_ump": {
+    "protocol": "MIDI 2.0 UMP (M2-104-UM / Network MIDI 2.0 UDP)",
+    "mdns_service": "_midi2._udp.local.",
+    "packet_count": 132,
+    "packets_sample": [
+      {
+        "time_s": 0.25,
+        "note": 66,
+        "group": 0,
+        "ump_note_on_hex": "40904200e3950000",
+        "ump_cc74_32bit_hex": "4000424aaf5ebd7a"
+      },
+      {
+        "time_s": 0.6817,
+        "note": 64,
+        "group": 0,
+        "ump_note_on_hex": "40904000e3d60000",
+        "ump_cc74_32bit_hex": "4000404aaf5ebd7a"
+      },
+      {
+        "time_s": 1.1059,
+        "note": 64,
+        "group": 0,
+        "ump_note_on_hex": "40904000f9990000",
+        "ump_cc74_32bit_hex": "4000404aaf5ebd7a"
+      },
+      {
+        "time_s": 1.5053,
+        "note": 62,
+        "group": 0,
+        "ump_note_on_hex": "40903e00e4590000",
+        "ump_cc74_32bit_hex": "40003e4aaf5ebd7a"
+      },
+      {
+        "time_s": 1.9198,
+        "note": 59,
+        "group": 0,
+        "ump_note_on_hex": "40903b00e3120000",
+        "ump_cc74_32bit_hex": "40003b4aaf5ebd7a"
+      },
+      {
+        "time_s": 2.3594,
+        "note": 61,
+        "group": 0,
+        "ump_note_on_hex": "40903d00f6860000",
+        "ump_cc74_32bit_hex": "40003d4aaf5ebd7a"
+      },
+      {
+        "time_s": 2.8202,
+        "note": 59,
+        "group": 0,
+        "ump_note_on_hex": "40903b00e20b0000",
+        "ump_cc74_32bit_hex": "40003b4aaf5ebd7a"
+      },
+      {
+        "time_s": 3.2786,
+        "note": 61,
+        "group": 0,
+        "ump_note_on_hex": "40903d00e1050000",
+        "ump_cc74_32bit_hex": "40003d4aaf5ebd7a"
+      },
+      {
+        "time_s": 3.7556,
+        "note": 59,
+        "group": 0,
+        "ump_note_on_hex": "40903b00f4fd0000",
+        "ump_cc74_32bit_hex": "40003b4aaf5ebd7a"
+      },
+      {
+        "time_s": 4.2447,
+        "note": 69,
+        "group": 0,
+        "ump_note_on_hex": "40904500e0c40000",
+        "ump_cc74_32bit_hex": "4000454aaf5ebd7a"
+      },
+      {
+        "time_s": 4.7304,
+        "note": 59,
+        "group": 0,
+        "ump_note_on_hex": "40903b00e0820000",
+        "ump_cc74_32bit_hex": "40003b4aaf5ebd7a"
+      },
+      {
+        "time_s": 5.2175,
+        "note": 61,
+        "group": 0,
+        "ump_note_on_hex": "40903d00f5800000",
+        "ump_cc74_32bit_hex": "40003d4aaf5ebd7a"
+      },
+      {
+        "time_s": 5.6943,
+        "note": 62,
+        "group": 0,
+        "ump_note_on_hex": "40903e00e4180000",
+        "ump_cc74_32bit_hex": "40003e4aaf5ebd7a"
+      },
+      {
+        "time_s": 6.1156,
+        "note": 61,
+        "group": 0,
+        "ump_note_on_hex": "40903d00e4180000",
+        "ump_cc74_32bit_hex": "40003d4aaf5ebd7a"
+      },
+      {
+        "time_s": 6.5366,
+        "note": 62,
+        "group": 0,
+        "ump_note_on_hex": "40903e00f9da0000",
+        "ump_cc74_32bit_hex": "40003e4aaf5ebd7a"
+      },
+      {
+        "time_s": 6.9327,
+        "note": 59,
+        "group": 0,
+        "ump_note_on_hex": "40903b00e4180000",
+        "ump_cc74_32bit_hex": "40003b4aaf5ebd7a"
+      }
+    ]
+  },
+  "ableton_link": {
+    "protocol": "Ableton Link + Link Audio",
+    "bpm": 132.0,
+    "quantum_beats": 4.0,
+    "link_audio_enabled": true,
+    "sync_tolerance_ms": 3.0,
+    "channels": [
+      "CardioSynth_Master_L",
+      "CardioSynth_Master_R",
+      "CardioSynth_Doppler_L",
+      "CardioSynth_Doppler_R"
+    ],
+    "usage_note": "Synchronize live SuperCollider / DAW peers via Ableton Link beat & phase clock."
+  },
+  "rave_ddsp": {
+    "rave_causal_latency_ms_est": 5.0,
+    "ddsp_realtime_latency_ms_est": 1.8,
+    "rave_latents_z": [
+      -0.6,
+      1.125,
+      0.48,
+      -0.1
+    ],
+    "ddsp_controls": {
+      "harmonic_tilt": 0.825,
+      "noise_mix": 0.553,
+      "vibrato_depth": 0.273
+    },
+    "osc_address": "/cardio/neural/rave_z"
+  },
+  "stage_dmx": {
+    "artnet_udp_port": 6454,
+    "cue_count": 12,
+    "cues": [
+      {
+        "time_s": 0.25,
+        "dmx_rgb": [
+          184,
+          101,
+          99
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e020000000006ffb865630000"
+      },
+      {
+        "time_s": 0.6817,
+        "dmx_rgb": [
+          184,
+          101,
+          99
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e040000000006ffb865630000"
+      },
+      {
+        "time_s": 1.1059,
+        "dmx_rgb": [
+          184,
+          101,
+          99
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e060000000006ffb865630000"
+      },
+      {
+        "time_s": 1.5053,
+        "dmx_rgb": [
+          184,
+          101,
+          99
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e080000000006ffb865630000"
+      },
+      {
+        "time_s": 1.9198,
+        "dmx_rgb": [
+          184,
+          101,
+          99
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e0a0000000006ffb865630000"
+      },
+      {
+        "time_s": 2.3594,
+        "dmx_rgb": [
+          184,
+          101,
+          99
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e0c0000000006ffb865630000"
+      },
+      {
+        "time_s": 2.8202,
+        "dmx_rgb": [
+          184,
+          101,
+          99
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e0e0000000006ffb865630000"
+      },
+      {
+        "time_s": 3.2786,
+        "dmx_rgb": [
+          184,
+          101,
+          99
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e100000000006ffb865630000"
+      },
+      {
+        "time_s": 3.7556,
+        "dmx_rgb": [
+          184,
+          101,
+          99
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e120000000006ffb865630000"
+      },
+      {
+        "time_s": 4.2447,
+        "dmx_rgb": [
+          184,
+          101,
+          99
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e140000000006ffb865630000"
+      },
+      {
+        "time_s": 4.7304,
+        "dmx_rgb": [
+          184,
+          101,
+          99
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e160000000006ffb865630000"
+      },
+      {
+        "time_s": 5.2175,
+        "dmx_rgb": [
+          184,
+          101,
+          99
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e180000000006ffb865630000"
+      }
+    ],
+    "hydra_sketch_path": "visuals/hydra_cardio_sketch.js",
+    "webxr_6dof_scene": {
+      "coordinate_frame": "inside_left_ventricle_origin",
+      "radius_m": 2.4,
+      "sources": [
+        {
+          "id": "aortic_outflow",
+          "xyz": [
+            1.4,
+            0.8,
+            -0.6
+          ],
+          "driver": "Track 3 Systolic Doppler"
+        },
+        {
+          "id": "mitral_inflow",
+          "xyz": [
+            -1.4,
+            0.5,
+            -0.4
+          ],
+          "driver": "Track 4 Diastolic Mitral"
+        },
+        {
+          "id": "carto_scar_ring",
+          "xyz": [
+            0.0,
+            0.0,
+            1.8
+          ],
+          "driver": "ATK 3D FOA Spatializer"
+        }
+      ]
+    }
+  },
+  "haptic_subpac": {
+    "stem": "haptic_subpac_30_160hz",
+    "path": "showcase/or_10_adenosine_horizon/stem_haptic_subpac.wav",
+    "tactile_band_hz": [
+      25.0,
+      160.0
+    ],
+    "peak": 0.891,
+    "rms": 0.2056
+  }
+}
