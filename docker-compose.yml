@@ -1,0 +1,17 @@
+services:
+  orthanc-pacs:
+    image: orthancteam/orthanc:24.12.0
+    container_name: cardiosynth-orthanc-pacs
+    ports:
+      - "127.0.0.1:8042:8042"   # Localhost-only DICOMweb (QIDO-RS / WADO-RS) + Web UI
+      - "127.0.0.1:4242:4242"   # Localhost-only DICOM DIMSE C-STORE
+    environment:
+      ORTHANC__NAME: "CardioSynth Open-Source DICOM PACS"
+      ORTHANC__DICOM_WEB__ENABLE: "true"
+      ORTHANC__AUTHENTICATION_ENABLED: "true"
+      ORTHANC__REGISTERED_USERS: '{"cardiosynth":"${ORTHANC_PASSWORD:-cardiosynth-local-dev}"}'
+    volumes:
+      - orthanc_data:/var/lib/orthanc/db
+
+volumes:
+  orthanc_data:

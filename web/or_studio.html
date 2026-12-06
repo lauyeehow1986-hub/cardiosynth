@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CardioSynth OR Studio — 6-Suite Operating Theatre Music &amp; Acoustic Simulator</title>
+  <script src="coi-serviceworker.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .suite-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .suite-tab {
+      flex: 1 1 170px;
+      text-align: left;
+      background: #161d29;
+      border: 1px solid #2b3b54;
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: #cfe0f5;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .suite-tab:hover { border-color: #46c3e1; background: #1c2738; }
+    .suite-tab.active {
+      background: linear-gradient(135deg, #1b2e42 0%, #162436 100%);
+      border-color: #46c3e1;
+      box-shadow: 0 0 0 1px #46c3e1 inset;
+      color: #ffffff;
+    }
+    .suite-tab .tab-num { font-size: 11px; color: #8de6b3; font-weight: 700; display: block; margin-bottom: 2px; }
+    .suite-tab .tab-name { font-size: 13px; font-weight: 700; display: block; }
+    .suite-tab .tab-meta { font-size: 11px; color: #9db2cb; display: block; margin-top: 2px; }
+    .hero-player {
+      background: linear-gradient(135deg, #151e2c 0%, #192436 100%);
+      border: 1px solid #355175;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .sim-panel {
+      background: linear-gradient(135deg, #151c28 0%, #1e1c2e 100%);
+      border: 1px solid #3c4e70;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .deck-card.active-card {
+      border-color: #46c3e1;
+      box-shadow: 0 0 0 1px #46c3e1;
+    }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <strong>Operating Theatre Music &amp; Acoustic Notice (Creative &amp; Educational — Non-Diagnostic):</strong>
+    All 6 stereo masters are calibrated to <code>44.1 kHz</code> 16-bit Stereo, <code>-16.0 LUFS</code>, with an IEC 60601-1-8 monitor alarm headroom notch (<code>-5.5 dB @ 2.65 kHz</code>, <code>Q=1.4</code>) so patient monitor alarms and surgical speech remain unmistakable.
+    &nbsp;|&nbsp; <a href="index.html">AudioWorklet Studio →</a>
+    &nbsp;|&nbsp; <a href="showcase.html">Showcase Gallery →</a>
+  </div>
+
+  <h1>OPERATING THEATRE 6-SUITE STEREO MUSIC PLAYER</h1>
+
+  <!-- 1. Clickable Suite Tabs (Zero Dropdowns) -->
+  <div id="orSuiteTabs" class="suite-tabs" role="tablist" aria-label="Operating Theatre Suites"></div>
+
+  <!-- 2. Active Suite Spotlight Player -->
+  <div id="heroPlayer" class="hero-player">
+    <div class="row" style="justify-content: space-between; align-items: flex-start;">
+      <div>
+        <span id="heroPhase" class="phase-pill">Loading suite...</span>
+        <h2 id="heroTitle" style="margin: 2px 0 4px 0; color: #ffffff;">Select any Operating Theatre Suite tab or card below</h2>
+        <div id="heroMeta" class="suite-meta">44.1 kHz Stereo · -16.0 LUFS · IEC 60601-1-8 OR-Safe Master</div>
+      </div>
+      <div class="row" style="margin-bottom: 0;">
+        <button id="btnHeroPlay" class="primary">▶ Play Selected Suite</button>
+        <button id="btnHeroStop" class="danger">■ Stop</button>
+        <a id="lnkHeroWav" class="btn-link" href="#" download>⬇ Download Stereo WAV</a>
+      </div>
+    </div>
+    <audio id="heroAudio" controls loop preload="metadata" style="width: 100%; margin-top: 8px;"></audio>
+    <div id="heroStats" class="telemetry">Ready — click any suite tab above or card below to listen.</div>
+  </div>
+
+  <!-- 3. Interactive OR Sound & Monitor Simulator -->
+  <div class="sim-panel">
+    <div class="row" style="justify-content: space-between;">
+      <div>
+        <h2 style="margin: 0 0 4px 0; color: #f6c453;">OR ACOUSTIC &amp; PATIENT MONITOR SIMULATOR (100% BROWSER WEB AUDIO)</h2>
+        <div class="suite-meta" style="margin-bottom: 0;">
+          Test how surgical room sounds and IEC 60601-1-8 patient monitor alarms cut through the music. Toggle the 2.65 kHz notch EQ live while listening!
+        </div>
+      </div>
+      <button id="btnSimNotch" class="warn">IEC 60601-1-8 Alarm Notch (2.65 kHz): ON</button>
+    </div>
+
+    <div class="row" style="margin-top: 10px;">
+      <button id="btnSimSpo2Normal">♥ SpO2 Pulse Ox (98% Normal)</button>
+      <button id="btnSimSpo2Low">♥ SpO2 Pulse Ox (86% Desat)</button>
+      <button id="btnSimIecAlarm" class="danger">⚠ IEC 60601-1-8 Cardiac Alarm</button>
+      <button id="btnSimHeartbeat">♥ S1–S2 Human Heartbeat (72 BPM)</button>
+      <button id="btnSimDtbTick">⏱ 90-BPM DTB Chronometer</button>
+      <button id="btnSimShockwave">⚡ Shockwave IVL Pulse</button>
+    </div>
+    <div id="simStatus" class="telemetry" style="color: #f6c453;">Simulator Ready — click any clinical sound button to audition alongside the OR music.</div>
+
+    <div class="grid" style="margin-top: 10px;">
+      <div class="panel">
+        <div><strong>Live Stereo Oscilloscope (Left: Cyan · Right: Amber)</strong></div>
+        <canvas id="orScopeCanvas" width="640" height="170"></canvas>
+      </div>
+      <div class="panel">
+        <div><strong>Live FFT Spectrum (2.0–3.8 kHz IEC Monitor Alarm Safe Zone Shaded)</strong></div>
+        <canvas id="orSpecCanvas" width="640" height="170"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. All 6 Clickable OR Suite Cards -->
+  <h2>ALL 6 OPERATING THEATRE STEREO SUITES (CLICK ANY CARD TO PLAY)</h2>
+  <div id="orDeckGrid" class="deck-grid">
+    <div class="panel telemetry">Loading Operating Theatre stereo suites...</div>
+  </div>
+
+  <script src="or_studio.js"></script>
+</body>
+</html>

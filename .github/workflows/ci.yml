@@ -1,0 +1,51 @@
+name: CardioSynth DevSecOps CI & SBOM
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-and-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install dependencies + DevSecOps tooling
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev,osc,psychoacoustics,dicom]" ruff bandit pip-audit cyclonedx-bom
+      - name: Lint (Ruff)
+        run: ruff check scripts mcp_servers tests --ignore E501,E402,E701,E702
+      - name: Static Security Scan (Bandit)
+        run: bandit -r scripts mcp_servers -ll -q
+      - name: Syntax Check Web Studio JS
+        run: |
+          for f in web/app.js web/cardio-worklet.js web/scheduler-worker.js web/coi-serviceworker.js web/or_studio.js; do
+            node --check "$f"
+          done
+      - name: Dependency CVE Audit (pip-audit)
+        run: pip-audit
+      - name: Run Full Regression Suite (v2.1 through v7.1)
+        run: pytest -v tests/
+      - name: Generate OWASP CycloneDX SBOM
+        run: cyclonedx-py environment --output-format JSON -o sbom.cdx.json
+      - name: Upload SBOM Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cardiosynth-cyclonedx-sbom
+          path: sbom.cdx.json
+
+  rust-plugin-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Cargo Check CLAP/VST3 Plugin
+        run: cargo check --manifest-path plugin_clap_vst3/Cargo.toml

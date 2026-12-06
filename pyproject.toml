@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cardio-rhythm-synth-orchestrator"
+version = "7.0.0"
+description = "Open-source 9-track generative cardiac, cardiothoracic, genomic, DICOM, neural & stage music studio with 4 scoped OWASP-sandboxed FastMCP servers, SuperCollider Qt + ATK 3D + 10-stem DiskOut, Web AudioWorklet Studio, and GitHub Showcase publisher."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "fastmcp>=2.0.0",
+    "numpy>=1.26.0",
+    "scipy>=1.12.0",
+]
+
+[project.optional-dependencies]
+osc = ["python-osc>=1.8.3", "pyloudnorm>=0.1.1"]
+clinical = ["wfdb>=4.1.2", "neurokit2>=0.2.9", "mido>=1.3.2"]
+wearable = ["bleak>=0.22.0", "pylsl>=1.16.2"]
+dicom = ["pydicom>=3.0.0", "highdicom>=0.24.0", "idc-index>=0.13.0", "pylibjpeg>=2.0.0", "pylibjpeg-openjpeg>=2.3.0"]
+psychoacoustics = ["mosqito>=1.2.0", "matplotlib>=3.8.0"]
+dev = ["pytest>=8.0.0", "ruff>=0.8.0", "bandit>=1.7.10", "pip-audit>=2.7.3", "cyclonedx-bom>=4.6.0"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["mcp_servers*", "scripts*"]

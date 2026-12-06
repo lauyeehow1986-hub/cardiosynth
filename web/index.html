@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CardioSynth v7.0 — Web Audio AudioWorklet Studio</title>
+  <script src="coi-serviceworker.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="banner">
+    <strong>Creative &amp; Educational Notice (Non-Diagnostic):</strong> Synthesized cardiac waveforms, PV loops, and device audio are for algorithmic music composition and auditory display education—not clinical diagnosis or patient monitoring. All processing runs 100% locally in your browser (PDPA/HIPAA/GDPR biometric privacy safe). <a href="showcase.html" style="color:#46c3e1;">Open Showcase Gallery →</a> &nbsp;|&nbsp; <a href="or_studio.html" style="color:#8de6b3;">Open Operating Theatre 6-Suite Studio &amp; Golden Deck →</a>
+  </div>
+  <h1>CARDIOSYNTH v7.0 — ZERO-INSTALL AUDIOWORKLET STUDIO</h1>
+
+  <div class="row">
+    <button id="btnStart" class="primary">▶ Start AudioWorklet Engine</button>
+    <select id="selScenario">
+      <option value="normal_rsa">Normal Sinus + RSA</option>
+      <option value="complete_av_block">Complete AV Block (Dual-Clock Dissociation)</option>
+      <option value="atrial_fibrillation">Atrial Fibrillation (Stochastic)</option>
+      <option value="transplant_double_heart">Heart Transplant ("Double Heart")</option>
+      <option value="maternal_fetal">Maternal-Fetal Coupling (2:1 MFCC)</option>
+    </select>
+    <button id="btnAdenosine" class="warn">Adenosine (12s AV Pause)</button>
+    <button id="btnCpb" class="danger">CPB Stopped Heart: OFF</button>
+    <button id="btnRotablator">Rotablator Cue</button>
+    <button id="btnShockwave">Shockwave IVL</button>
+    <button id="btnSalience">Salience Director: ON</button>
+  </div>
+
+  <div class="row panel">
+    <label>Heart Rate: <span id="lblBpm">74 BPM</span>
+      <input id="slBpm" type="range" min="36" max="175" value="74" />
+    </label>
+    <label>Reynolds Turbulence (Re): <span id="lblRe">1450 (Q=11.1)</span>
+      <input id="slRe" type="range" min="1000" max="4500" value="1450" />
+    </label>
+    <label>Electromechanical Delay: <span id="lblEmd">35 ms</span>
+      <input id="slEmd" type="range" min="15" max="160" value="35" />
+    </label>
+    <label>ETCO2 Capnography: <span id="lblEtco2">38 mmHg</span>
+      <input id="slEtco2" type="range" min="20" max="55" value="38" />
+    </label>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <div><strong>Dual-Channel Audio Oscilloscope (ECG + Doppler + Capnography)</strong></div>
+      <canvas id="scopeCanvas" width="640" height="260"></canvas>
+      <div id="telemetry" class="telemetry">Status: Idle — serve via `python -m http.server` inside web/ and click Start.</div>
+    </div>
+    <div class="panel">
+      <div><strong>Live Ventricular Pressure-Volume (PV) Loop Vector</strong></div>
+      <canvas id="pvCanvas" width="420" height="260"></canvas>
+      <div id="pvStats" class="telemetry">EDV: 120 mL | ESV: 50 mL | EF: 58.3% | ESPVR Ees: 3.0</div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

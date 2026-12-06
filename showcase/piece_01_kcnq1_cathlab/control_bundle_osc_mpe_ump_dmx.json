@@ -1,0 +1,1063 @@
+{
+  "osc_messages": [
+    {
+      "time_s": 0.0,
+      "address": "/cardio/hrv/macro",
+      "args": [
+        14.73,
+        21.05,
+        0.0,
+        14.88,
+        14.58,
+        0.087
+      ]
+    },
+    {
+      "time_s": 0.0,
+      "address": "/cardio/ecg/st_t",
+      "args": [
+        0.0,
+        455.0,
+        1
+      ]
+    },
+    {
+      "time_s": 0.0,
+      "address": "/cardio/doppler/turbulence",
+      "args": [
+        2650.0,
+        6.821,
+        234.6
+      ]
+    },
+    {
+      "time_s": 0.2,
+      "address": "/cardio/ecg/p_wave",
+      "args": [
+        0.48,
+        140.0,
+        80
+      ]
+    },
+    {
+      "time_s": 0.25,
+      "address": "/cardio/ecg/qrs",
+      "args": [
+        1562.93,
+        146.0,
+        46.5,
+        0,
+        2.5
+      ]
+    },
+    {
+      "time_s": 0.28,
+      "address": "/cardio/doppler/mitral",
+      "args": [
+        75.0,
+        0.458,
+        190.0,
+        1.5,
+        6.821
+      ]
+    },
+    {
+      "time_s": 0.288,
+      "address": "/cardio/doppler/aortic",
+      "args": [
+        38.0,
+        1.128,
+        17.0,
+        3536.7,
+        6.821,
+        0
+      ]
+    },
+    {
+      "time_s": 0.288,
+      "address": "/cardio/pcg/valve",
+      "args": [
+        1,
+        56.0,
+        0.92
+      ]
+    },
+    {
+      "time_s": 0.608,
+      "address": "/cardio/pcg/valve",
+      "args": [
+        2,
+        88.0,
+        0.76
+      ]
+    },
+    {
+      "time_s": 0.703,
+      "address": "/cardio/doppler/mitral",
+      "args": [
+        95.0,
+        0.784,
+        235.0,
+        1.5,
+        6.821
+      ]
+    },
+    {
+      "time_s": 0.894,
+      "address": "/cardio/ecg/p_wave",
+      "args": [
+        0.48,
+        140.0,
+        70
+      ]
+    },
+    {
+      "time_s": 0.974,
+      "address": "/cardio/doppler/mitral",
+      "args": [
+        75.0,
+        0.453,
+        190.0,
+        1.5,
+        6.821
+      ]
+    },
+    {
+      "time_s": 1.5841,
+      "address": "/cardio/ecg/p_wave",
+      "args": [
+        0.48,
+        140.0,
+        72
+      ]
+    },
+    {
+      "time_s": 1.6641,
+      "address": "/cardio/doppler/mitral",
+      "args": [
+        75.0,
+        0.411,
+        190.0,
+        1.5,
+        6.821
+      ]
+    },
+    {
+      "time_s": 1.8129,
+      "address": "/cardio/ecg/qrs",
+      "args": [
+        1551.39,
+        146.0,
+        43.3,
+        0,
+        2.5
+      ]
+    },
+    {
+      "time_s": 1.8509,
+      "address": "/cardio/doppler/aortic",
+      "args": [
+        38.0,
+        0.99,
+        17.0,
+        3104.5,
+        6.821,
+        0
+      ]
+    },
+    {
+      "time_s": 1.8509,
+      "address": "/cardio/pcg/valve",
+      "args": [
+        1,
+        56.0,
+        0.92
+      ]
+    },
+    {
+      "time_s": 2.1709,
+      "address": "/cardio/pcg/valve",
+      "args": [
+        2,
+        88.0,
+        0.76
+      ]
+    },
+    {
+      "time_s": 2.2659,
+      "address": "/cardio/doppler/mitral",
+      "args": [
+        95.0,
+        0.852,
+        235.0,
+        1.5,
+        6.821
+      ]
+    },
+    {
+      "time_s": 2.2761,
+      "address": "/cardio/ecg/p_wave",
+      "args": [
+        0.48,
+        140.0,
+        73
+      ]
+    },
+    {
+      "time_s": 2.3561,
+      "address": "/cardio/doppler/mitral",
+      "args": [
+        75.0,
+        0.417,
+        190.0,
+        1.5,
+        6.821
+      ]
+    },
+    {
+      "time_s": 2.9752,
+      "address": "/cardio/ecg/p_wave",
+      "args": [
+        0.48,
+        140.0,
+        75
+      ]
+    },
+    {
+      "time_s": 3.0552,
+      "address": "/cardio/doppler/mitral",
+      "args": [
+        75.0,
+        0.413,
+        190.0,
+        1.5,
+        6.821
+      ]
+    },
+    {
+      "time_s": 3.3643,
+      "address": "/cardio/ecg/qrs",
+      "args": [
+        1563.39,
+        146.0,
+        53.9,
+        0,
+        2.5
+      ]
+    },
+    {
+      "time_s": 3.4023,
+      "address": "/cardio/doppler/aortic",
+      "args": [
+        38.0,
+        1.079,
+        17.0,
+        3384.8,
+        6.821,
+        0
+      ]
+    },
+    {
+      "time_s": 3.4023,
+      "address": "/cardio/pcg/valve",
+      "args": [
+        1,
+        56.0,
+        0.92
+      ]
+    },
+    {
+      "time_s": 3.6844,
+      "address": "/cardio/ecg/p_wave",
+      "args": [
+        0.48,
+        140.0,
+        73
+      ]
+    },
+    {
+      "time_s": 3.7223,
+      "address": "/cardio/pcg/valve",
+      "args": [
+        2,
+        88.0,
+        0.76
+      ]
+    },
+    {
+      "time_s": 3.7644,
+      "address": "/cardio/doppler/mitral",
+      "args": [
+        75.0,
+        0.383,
+        190.0,
+        1.5,
+        6.821
+      ]
+    },
+    {
+      "time_s": 3.8173,
+      "address": "/cardio/doppler/mitral",
+      "args": [
+        95.0,
+        0.82,
+        235.0,
+        1.5,
+        6.821
+      ]
+    },
+    {
+      "time_s": 4.3903,
+      "address": "/cardio/ecg/p_wave",
+      "args": [
+        0.48,
+        140.0,
+        70
+      ]
+    },
+    {
+      "time_s": 4.4703,
+      "address": "/cardio/doppler/mitral",
+      "args": [
+        75.0,
+        0.452,
+        190.0,
+        1.5,
+        6.821
+      ]
+    },
+    {
+      "time_s": 4.9277,
+      "address": "/cardio/ecg/qrs",
+      "args": [
+        1595.11,
+        146.0,
+        51.0,
+        0,
+        2.5
+      ]
+    },
+    {
+      "time_s": 4.9657,
+      "address": "/cardio/doppler/aortic",
+      "args": [
+        38.0,
+        1.034,
+        17.0,
+        3241.3,
+        6.821,
+        0
+      ]
+    },
+    {
+      "time_s": 4.9657,
+      "address": "/cardio/pcg/valve",
+      "args": [
+        1,
+        56.0,
+        0.92
+      ]
+    },
+    {
+      "time_s": 5.0893,
+      "address": "/cardio/ecg/p_wave",
+      "args": [
+        0.48,
+        140.0,
+        80
+      ]
+    },
+    {
+      "time_s": 5.1693,
+      "address": "/cardio/doppler/mitral",
+      "args": [
+        75.0,
+        0.405,
+        190.0,
+        1.5,
+        6.821
+      ]
+    },
+    {
+      "time_s": 5.2857,
+      "address": "/cardio/pcg/valve",
+      "args": [
+        2,
+        88.0,
+        0.76
+      ]
+    },
+    {
+      "time_s": 5.3807,
+      "address": "/cardio/doppler/mitral",
+      "args": [
+        95.0,
+        0.873,
+        235.0,
+        1.5,
+        6.821
+      ]
+    },
+    {
+      "time_s": 5.7956,
+      "address": "/cardio/ecg/p_wave",
+      "args": [
+        0.48,
+        140.0,
+        73
+      ]
+    },
+    {
+      "time_s": 5.8756,
+      "address": "/cardio/doppler/mitral",
+      "args": [
+        75.0,
+        0.405,
+        190.0,
+        1.5,
+        6.821
+      ]
+    },
+    {
+      "time_s": 6.492,
+      "address": "/cardio/ecg/p_wave",
+      "args": [
+        0.48,
+        140.0,
+        75
+      ]
+    },
+    {
+      "time_s": 6.5228,
+      "address": "/cardio/ecg/qrs",
+      "args": [
+        1577.44,
+        146.0,
+        37.5,
+        0,
+        2.5
+      ]
+    },
+    {
+      "time_s": 6.5608,
+      "address": "/cardio/doppler/aortic",
+      "args": [
+        38.0,
+        1.101,
+        17.0,
+        3453.6,
+        6.821,
+        0
+      ]
+    },
+    {
+      "time_s": 6.5608,
+      "address": "/cardio/pcg/valve",
+      "args": [
+        1,
+        56.0,
+        0.92
+      ]
+    },
+    {
+      "time_s": 6.572,
+      "address": "/cardio/doppler/mitral",
+      "args": [
+        75.0,
+        0.438,
+        190.0,
+        1.5,
+        6.821
+      ]
+    },
+    {
+      "time_s": 6.8808,
+      "address": "/cardio/pcg/valve",
+      "args": [
+        2,
+        88.0,
+        0.76
+      ]
+    },
+    {
+      "time_s": 6.9758,
+      "address": "/cardio/doppler/mitral",
+      "args": [
+        95.0,
+        0.762,
+        235.0,
+        1.5,
+        6.821
+      ]
+    },
+    {
+      "time_s": 7.2072,
+      "address": "/cardio/ecg/p_wave",
+      "args": [
+        0.48,
+        140.0,
+        73
+      ]
+    },
+    {
+      "time_s": 7.2872,
+      "address": "/cardio/doppler/mitral",
+      "args": [
+        75.0,
+        0.421,
+        190.0,
+        1.5,
+        6.821
+      ]
+    },
+    {
+      "time_s": 7.9121,
+      "address": "/cardio/ecg/p_wave",
+      "args": [
+        0.48,
+        140.0,
+        75
+      ]
+    },
+    {
+      "time_s": 7.9921,
+      "address": "/cardio/doppler/mitral",
+      "args": [
+        75.0,
+        0.437,
+        190.0,
+        1.5,
+        6.821
+      ]
+    },
+    {
+      "time_s": 8.1003,
+      "address": "/cardio/ecg/qrs",
+      "args": [
+        1560.43,
+        146.0,
+        45.5,
+        0,
+        2.5
+      ]
+    },
+    {
+      "time_s": 8.1383,
+      "address": "/cardio/doppler/aortic",
+      "args": [
+        38.0,
+        0.991,
+        17.0,
+        3108.4,
+        6.821,
+        0
+      ]
+    },
+    {
+      "time_s": 8.1383,
+      "address": "/cardio/pcg/valve",
+      "args": [
+        1,
+        56.0,
+        0.92
+      ]
+    },
+    {
+      "time_s": 8.4583,
+      "address": "/cardio/pcg/valve",
+      "args": [
+        2,
+        88.0,
+        0.76
+      ]
+    },
+    {
+      "time_s": 8.5533,
+      "address": "/cardio/doppler/mitral",
+      "args": [
+        95.0,
+        0.852,
+        235.0,
+        1.5,
+        6.821
+      ]
+    },
+    {
+      "time_s": 8.6222,
+      "address": "/cardio/ecg/p_wave",
+      "args": [
+        0.48,
+        140.0,
+        73
+      ]
+    },
+    {
+      "time_s": 8.7022,
+      "address": "/cardio/doppler/mitral",
+      "args": [
+        75.0,
+        0.449,
+        190.0,
+        1.5,
+        6.821
+      ]
+    },
+    {
+      "time_s": 9.3221,
+      "address": "/cardio/ecg/p_wave",
+      "args": [
+        0.48,
+        140.0,
+        72
+      ]
+    },
+    {
+      "time_s": 9.4021,
+      "address": "/cardio/doppler/mitral",
+      "args": [
+        75.0,
+        0.452,
+        190.0,
+        1.5,
+        6.821
+      ]
+    },
+    {
+      "time_s": 9.6607,
+      "address": "/cardio/ecg/qrs",
+      "args": [
+        1577.16,
+        146.0,
+        51.0,
+        0,
+        2.5
+      ]
+    },
+    {
+      "time_s": 9.6987,
+      "address": "/cardio/doppler/aortic",
+      "args": [
+        38.0,
+        1.026,
+        17.0,
+        3219.1,
+        6.821,
+        0
+      ]
+    },
+    {
+      "time_s": 9.6987,
+      "address": "/cardio/pcg/valve",
+      "args": [
+        1,
+        56.0,
+        0.92
+      ]
+    },
+    {
+      "time_s": 10.0187,
+      "address": "/cardio/pcg/valve",
+      "args": [
+        2,
+        88.0,
+        0.76
+      ]
+    },
+    {
+      "time_s": 10.0345,
+      "address": "/cardio/ecg/p_wave",
+      "args": [
+        0.48,
+        140.0,
+        72
+      ]
+    },
+    {
+      "time_s": 10.1137,
+      "address": "/cardio/doppler/mitral",
+      "args": [
+        95.0,
+        0.724,
+        235.0,
+        1.5,
+        6.821
+      ]
+    },
+    {
+      "time_s": 10.1145,
+      "address": "/cardio/doppler/mitral",
+      "args": [
+        75.0,
+        0.45,
+        190.0,
+        1.5,
+        6.821
+      ]
+    },
+    {
+      "time_s": 10.7275,
+      "address": "/cardio/ecg/p_wave",
+      "args": [
+        0.48,
+        140.0,
+        73
+      ]
+    },
+    {
+      "time_s": 10.8075,
+      "address": "/cardio/doppler/mitral",
+      "args": [
+        75.0,
+        0.451,
+        190.0,
+        1.5,
+        6.821
+      ]
+    },
+    {
+      "time_s": 11.2379,
+      "address": "/cardio/ecg/qrs",
+      "args": [
+        1546.56,
+        146.0,
+        31.6,
+        0,
+        2.5
+      ]
+    },
+    {
+      "time_s": 11.2759,
+      "address": "/cardio/doppler/aortic",
+      "args": [
+        38.0,
+        1.05,
+        17.0,
+        3291.4,
+        6.821,
+        0
+      ]
+    },
+    {
+      "time_s": 11.2759,
+      "address": "/cardio/pcg/valve",
+      "args": [
+        1,
+        56.0,
+        0.92
+      ]
+    },
+    {
+      "time_s": 11.4399,
+      "address": "/cardio/ecg/p_wave",
+      "args": [
+        0.48,
+        140.0,
+        72
+      ]
+    },
+    {
+      "time_s": 11.5199,
+      "address": "/cardio/doppler/mitral",
+      "args": [
+        75.0,
+        0.42,
+        190.0,
+        1.5,
+        6.821
+      ]
+    },
+    {
+      "time_s": 11.5959,
+      "address": "/cardio/pcg/valve",
+      "args": [
+        2,
+        88.0,
+        0.76
+      ]
+    },
+    {
+      "time_s": 11.6909,
+      "address": "/cardio/doppler/mitral",
+      "args": [
+        95.0,
+        0.768,
+        235.0,
+        1.5,
+        6.821
+      ]
+    }
+  ],
+  "mpe_events": [
+    {
+      "time_s": 0.25,
+      "channel": 2,
+      "note": 53,
+      "velocity": 107,
+      "pitch_bend_semitones": 0.0,
+      "pitch_bend_range": 48,
+      "cc74_timbre": 74,
+      "channel_pressure": 97,
+      "duration_s": 0.55
+    },
+    {
+      "time_s": 1.8129,
+      "channel": 3,
+      "note": 55,
+      "velocity": 97,
+      "pitch_bend_semitones": 0.0,
+      "pitch_bend_range": 48,
+      "cc74_timbre": 74,
+      "channel_pressure": 88,
+      "duration_s": 0.55
+    },
+    {
+      "time_s": 3.3643,
+      "channel": 4,
+      "note": 56,
+      "velocity": 97,
+      "pitch_bend_semitones": 0.0,
+      "pitch_bend_range": 48,
+      "cc74_timbre": 74,
+      "channel_pressure": 88,
+      "duration_s": 0.55
+    },
+    {
+      "time_s": 4.9277,
+      "channel": 5,
+      "note": 48,
+      "velocity": 107,
+      "pitch_bend_semitones": 0.0,
+      "pitch_bend_range": 48,
+      "cc74_timbre": 74,
+      "channel_pressure": 97,
+      "duration_s": 0.55
+    },
+    {
+      "time_s": 6.5228,
+      "channel": 6,
+      "note": 48,
+      "velocity": 97,
+      "pitch_bend_semitones": 0.0,
+      "pitch_bend_range": 48,
+      "cc74_timbre": 74,
+      "channel_pressure": 88,
+      "duration_s": 0.55
+    },
+    {
+      "time_s": 8.1003,
+      "channel": 7,
+      "note": 46,
+      "velocity": 97,
+      "pitch_bend_semitones": 0.0,
+      "pitch_bend_range": 48,
+      "cc74_timbre": 74,
+      "channel_pressure": 88,
+      "duration_s": 0.55
+    },
+    {
+      "time_s": 9.6607,
+      "channel": 8,
+      "note": 49,
+      "velocity": 107,
+      "pitch_bend_semitones": 0.0,
+      "pitch_bend_range": 48,
+      "cc74_timbre": 74,
+      "channel_pressure": 97,
+      "duration_s": 0.55
+    },
+    {
+      "time_s": 11.2379,
+      "channel": 9,
+      "note": 51,
+      "velocity": 97,
+      "pitch_bend_semitones": 0.0,
+      "pitch_bend_range": 48,
+      "cc74_timbre": 74,
+      "channel_pressure": 88,
+      "duration_s": 0.55
+    }
+  ],
+  "midi2_ump": {
+    "protocol": "MIDI 2.0 UMP (M2-104-UM / Network MIDI 2.0 UDP)",
+    "mdns_service": "_midi2._udp.local.",
+    "packet_count": 8,
+    "packets": [
+      {
+        "time_s": 0.25,
+        "note": 53,
+        "group": 0,
+        "ump_note_on_hex": "40903500d8d40000",
+        "ump_cc74_32bit_hex": "4000354a952a54a9"
+      },
+      {
+        "time_s": 1.8129,
+        "note": 55,
+        "group": 0,
+        "ump_note_on_hex": "40903700c4590000",
+        "ump_cc74_32bit_hex": "4000374a952a54a9"
+      },
+      {
+        "time_s": 3.3643,
+        "note": 56,
+        "group": 0,
+        "ump_note_on_hex": "40903800c4590000",
+        "ump_cc74_32bit_hex": "4000384a952a54a9"
+      },
+      {
+        "time_s": 4.9277,
+        "note": 48,
+        "group": 0,
+        "ump_note_on_hex": "40903000d8d40000",
+        "ump_cc74_32bit_hex": "4000304a952a54a9"
+      },
+      {
+        "time_s": 6.5228,
+        "note": 48,
+        "group": 0,
+        "ump_note_on_hex": "40903000c4590000",
+        "ump_cc74_32bit_hex": "4000304a952a54a9"
+      },
+      {
+        "time_s": 8.1003,
+        "note": 46,
+        "group": 0,
+        "ump_note_on_hex": "40902e00c4590000",
+        "ump_cc74_32bit_hex": "40002e4a952a54a9"
+      },
+      {
+        "time_s": 9.6607,
+        "note": 49,
+        "group": 0,
+        "ump_note_on_hex": "40903100d8d40000",
+        "ump_cc74_32bit_hex": "4000314a952a54a9"
+      },
+      {
+        "time_s": 11.2379,
+        "note": 51,
+        "group": 0,
+        "ump_note_on_hex": "40903300c4590000",
+        "ump_cc74_32bit_hex": "4000334a952a54a9"
+      }
+    ]
+  },
+  "stage_dmx": {
+    "artnet_udp_port": 6454,
+    "cue_count": 8,
+    "cues": [
+      {
+        "time_s": 0.25,
+        "dmx_rgb": [
+          149,
+          125,
+          132
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e020000000006ff957d840000"
+      },
+      {
+        "time_s": 1.8129,
+        "dmx_rgb": [
+          149,
+          125,
+          132
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e050000000006ff957d840000"
+      },
+      {
+        "time_s": 3.3643,
+        "dmx_rgb": [
+          149,
+          125,
+          132
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e080000000006ff957d840000"
+      },
+      {
+        "time_s": 4.9277,
+        "dmx_rgb": [
+          149,
+          125,
+          132
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e0b0000000006ff957d840000"
+      },
+      {
+        "time_s": 6.5228,
+        "dmx_rgb": [
+          149,
+          125,
+          132
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e0f0000000006ff957d840000"
+      },
+      {
+        "time_s": 8.1003,
+        "dmx_rgb": [
+          149,
+          125,
+          132
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e120000000006ff957d840000"
+      },
+      {
+        "time_s": 9.6607,
+        "dmx_rgb": [
+          149,
+          125,
+          132
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e150000000006ff957d840000"
+      },
+      {
+        "time_s": 11.2379,
+        "dmx_rgb": [
+          149,
+          125,
+          132
+        ],
+        "dimmer": 255,
+        "artnet_hex": "4172742d4e6574000050000e180000000006ff957d840000"
+      }
+    ],
+    "hydra_sketch_path": "visuals/hydra_cardio_sketch.js",
+    "webxr_6dof_scene": {
+      "coordinate_frame": "inside_left_ventricle_origin",
+      "radius_m": 2.4,
+      "sources": [
+        {
+          "id": "aortic_outflow",
+          "xyz": [
+            1.4,
+            0.8,
+            -0.6
+          ],
+          "driver": "Track 3 Systolic Doppler"
+        },
+        {
+          "id": "mitral_inflow",
+          "xyz": [
+            -1.4,
+            0.5,
+            -0.4
+          ],
+          "driver": "Track 4 Diastolic Mitral"
+        },
+        {
+          "id": "carto_scar_ring",
+          "xyz": [
+            0.0,
+            0.0,
+            1.8
+          ],
+          "driver": "ATK 3D FOA Spatializer"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CardioSynth v7.0 — GitHub Piece Showcase</title>
+  <script src="coi-serviceworker.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="banner">
+    <strong>CardioSynth Studio v7.0 — Showcase Gallery (Creative &amp; Educational Only — Non-Diagnostic):</strong> Listen to verified generative pieces rendered by the engine (complete with 10-gate ISO 532-1 Zwicker psychoacoustic audit, 25–160 Hz SUBPAC haptic stem, and spectrogram), or <a href="index.html" style="color:#46c3e1;">launch the live Zero-Drift Web AudioWorklet Studio →</a> &nbsp;|&nbsp; <a href="or_studio.html" style="color:#8de6b3;">Open Operating Theatre 6-Suite Studio &amp; Golden Deck →</a>
+  </div>
+
+  <h1>SUITE NO. 2 — MYH7 HYPERTROPHIC VORTEX &amp; SHOCKWAVE RESOLUTION</h1>
+  <div class="panel">
+    <img src="showcase/piece_02_myh7_vortex/showcase_visual.png" alt="Suite No. 2 MYH7 Hypertrophic Vortex Waveform and Spectrogram" style="width:100%; border-radius:8px; margin-bottom:12px;" />
+    <div class="grid">
+      <div>
+        <h3>Master Mix (6 Anti-Masked Tracks — 24.0s, Seed 777)</h3>
+        <audio controls style="width:100%" src="showcase/piece_02_myh7_vortex/master_mix.wav"></audio>
+        <h3>Track 3 — Aortic Systolic Doppler (Reynolds 3650 / Q = 3.25)</h3>
+        <audio controls style="width:100%" src="showcase/piece_02_myh7_vortex/track3_systolic_doppler.wav"></audio>
+        <h3>Track 1 — Ventricular AFib Irregular FM</h3>
+        <audio controls style="width:100%" src="showcase/piece_02_myh7_vortex/track1_ventricular_fm.wav"></audio>
+      </div>
+      <div>
+        <h3>SUBPAC Vibrotactile Haptic Stem (25–160 Hz)</h3>
+        <audio controls style="width:100%" src="showcase/piece_02_myh7_vortex/stem_haptic_subpac.wav"></audio>
+        <h3>Cath-Lab Cue — 1 Hz Shockwave IVL Burst</h3>
+        <audio controls style="width:100%" src="showcase/piece_02_myh7_vortex/cue_shockwave_ivl.wav"></audio>
+        <div id="manifestBox02" class="telemetry">Loading showcase/piece_02_myh7_vortex/showcase_manifest.json...</div>
+      </div>
+    </div>
+  </div>
+
+  <h1>SUITE NO. 1 — KCNQ1 DISSOCIATION &amp; CATH-LAB RESOLUTION</h1>
+  <div class="panel">
+    <img src="showcase/piece_01_kcnq1_cathlab/showcase_visual.png" alt="Suite No. 1 KCNQ1 Waveform and Spectrogram" style="width:100%; border-radius:8px; margin-bottom:12px;" />
+    <div class="grid">
+      <div>
+        <h3>Master Mix (6 Anti-Masked Tracks — 12.0s, Seed 2026)</h3>
+        <audio controls style="width:100%" src="showcase/piece_01_kcnq1_cathlab/master_mix.wav"></audio>
+        <h3>Track 3 — Aortic Systolic Doppler (Reynolds 3650 / Q = 3.25)</h3>
+        <audio controls style="width:100%" src="showcase/piece_01_kcnq1_cathlab/track3_systolic_doppler.wav"></audio>
+        <h3>Track 1 — Ventricular Wide-QRS Escape FM</h3>
+        <audio controls style="width:100%" src="showcase/piece_01_kcnq1_cathlab/track1_ventricular_fm.wav"></audio>
+      </div>
+      <div>
+        <h3>SUBPAC Vibrotactile Haptic Stem (25–160 Hz)</h3>
+        <audio controls style="width:100%" src="showcase/piece_01_kcnq1_cathlab/stem_haptic_subpac.wav"></audio>
+        <h3>Cath-Lab Cue — 1 Hz Shockwave IVL Burst</h3>
+        <audio controls style="width:100%" src="showcase/piece_01_kcnq1_cathlab/cue_shockwave_ivl.wav"></audio>
+        <div id="manifestBox" class="telemetry">Loading showcase/piece_01_kcnq1_cathlab/showcase_manifest.json...</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function bindManifest(url, boxId) {
+      fetch(url)
+        .then(r => r.json())
+        .then(m => {
+          document.getElementById(boxId).textContent =
+            `Fingerprint: ${m.piece_fingerprint.slice(0,16)} | Genome: ${m.genomic_preset} | Rhythm: ${m.rhythm} | ` +
+            `10-Gate QA: ${m.audit_10_gates.passed ? "10/10 PASS" : "CHECK"} | ` +
+            `Zwicker: ${m.audit_10_gates.metrics.zwicker_loudness_sones} sones | ` +
+            `Aesthetics PQ=${m.aesthetics_4axis.axes_1_to_10.PQ} CE=${m.aesthetics_4axis.axes_1_to_10.CE}`;
+        })
+        .catch(() => {
+          document.getElementById(boxId).textContent = "Serve via GitHub Pages or `python scripts/serve_web_studio.py` to preview live manifest.";
+        });
+    }
+    bindManifest("showcase/piece_02_myh7_vortex/showcase_manifest.json", "manifestBox02");
+    bindManifest("showcase/piece_01_kcnq1_cathlab/showcase_manifest.json", "manifestBox");
+  </script>
+</body>
+</html>

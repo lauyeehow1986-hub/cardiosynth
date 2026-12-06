@@ -1,0 +1,32 @@
+name: Deploy Web AudioWorklet Studio & Showcase to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stage Web Studio + Showcase Audio
+        run: |
+          mkdir -p _site/showcase
+          cp -r web/* _site/
+          cp web/index.html _site/audioworklet.html
+          cp web/or_studio.html _site/index.html
+          cp -r showcase/* _site/showcase/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

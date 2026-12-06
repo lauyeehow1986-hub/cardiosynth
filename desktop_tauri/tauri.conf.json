@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "CardioSynth Studio",
+  "version": "7.0.0",
+  "identifier": "org.cardiosynth.studio",
+  "build": {
+    "frontendDist": "../web"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "CardioSynth Studio v7.0 (Zero-Drift AudioWorklet + Python Sidecar)",
+        "width": 1240,
+        "height": 820,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "headers": {
+        "Cross-Origin-Opener-Policy": "same-origin",
+        "Cross-Origin-Embedder-Policy": "require-corp"
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "externalBin": [
+      "binaries/cardio-engine-sidecar"
+    ]
+  }
+}

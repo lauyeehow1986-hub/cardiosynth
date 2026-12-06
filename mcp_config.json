@@ -1,0 +1,76 @@
+{
+  "mcpServers": {
+    "cardio-synth-core": {
+      "command": "python",
+      "args": [
+        "-u",
+        "mcp_servers/cardio_synth_core_mcp.py"
+      ],
+      "env": {
+        "PYTHONUTF8": "1",
+        "PYTHONUNBUFFERED": "1",
+        "FASTMCP_SHOW_SERVER_BANNER": "false",
+        "FASTMCP_CHECK_FOR_UPDATES": "off"
+      }
+    },
+    "cardio-dicom-prep": {
+      "command": "python",
+      "args": [
+        "-u",
+        "mcp_servers/cardio_dicom_prep_mcp.py"
+      ],
+      "env": {
+        "PYTHONUTF8": "1",
+        "PYTHONUNBUFFERED": "1",
+        "FASTMCP_SHOW_SERVER_BANNER": "false",
+        "FASTMCP_CHECK_FOR_UPDATES": "off"
+      }
+    },
+    "cardio-holter-live": {
+      "command": "python",
+      "args": [
+        "-u",
+        "mcp_servers/cardio_holter_live_mcp.py"
+      ],
+      "env": {
+        "PYTHONUTF8": "1",
+        "PYTHONUNBUFFERED": "1",
+        "FASTMCP_SHOW_SERVER_BANNER": "false",
+        "FASTMCP_CHECK_FOR_UPDATES": "off"
+      }
+    },
+    "cardio-pro-stage": {
+      "command": "python",
+      "args": [
+        "-u",
+        "mcp_servers/cardio_pro_stage_mcp.py"
+      ],
+      "env": {
+        "PYTHONUTF8": "1",
+        "PYTHONUNBUFFERED": "1",
+        "FASTMCP_SHOW_SERVER_BANNER": "false",
+        "FASTMCP_CHECK_FOR_UPDATES": "off"
+      }
+    },
+    "totalsegmentator-dicom": {
+      "command": "totalsegmentator_mcp",
+      "args": [],
+      "env": {}
+    },
+    "biomcp-genomics": {
+      "command": "uvx",
+      "args": [
+        "biomcp-python==0.4.0",
+        "run"
+      ],
+      "env": {}
+    },
+    "faustbrowser-dsp": {
+      "command": "uvx",
+      "args": [
+        "faustbrowser-mcp==0.2.0"
+      ],
+      "env": {}
+    }
+  }
+}

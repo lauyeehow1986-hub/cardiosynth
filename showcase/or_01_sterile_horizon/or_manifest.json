@@ -1,0 +1,61 @@
+{
+  "suite_id": "or_01_sterile_horizon",
+  "title": "OR Suite 1: Sterile Horizon",
+  "genre": "Neo-Classical Ambient & Felt Keys",
+  "surgical_phase": "Pre-Op Prep, Induction & Quiet Focus",
+  "key": "D Major / Lydian",
+  "bpm": 66.0,
+  "duration_sec": 48.0,
+  "seed": 101,
+  "sample_rate": 44100,
+  "channels": 2,
+  "or_notch_db": -5.5,
+  "reverb_wet": 0.42,
+  "piece_fingerprint": "414b0da99ffcc7dd0080ac1754a549484689e848b98111cf851a990945f50400",
+  "wav_sha256": "ace28234c242a07a0f2a4e1c94d99a3d0d56cbe66fe3b9d0b66737199184d570",
+  "audit_or": {
+    "passed": true,
+    "gates": {
+      "or_gate_1_no_clipping": true,
+      "or_gate_2_low_dc_offset": true,
+      "or_gate_3_or_loudness_calibrated": true,
+      "or_gate_4_true_stereo_width": true,
+      "or_gate_5_iec_alarm_headroom": true,
+      "or_gate_6_anti_fatigue_smoothness": true,
+      "or_gate_7_crest_dynamism": true,
+      "or_gate_8_aesthetics_non_outlier": true
+    },
+    "perceptual_gates_passed": true,
+    "metrics": {
+      "sample_rate": 44100,
+      "channels": 2,
+      "peak": 0.539,
+      "dc_offset": 7.5e-05,
+      "rms": 0.1196,
+      "lufs": -16.0,
+      "stereo_diff_rms": 0.0797,
+      "stereo_correlation": 0.7782,
+      "zwicker_loudness_sones": 3.2,
+      "sharpness_acum": 0.758,
+      "roughness_asper": 0.012,
+      "ear_peak_2_4khz_energy_ratio": 0.0083,
+      "crest_factor_db": 13.56,
+      "perceptual_backend": "mosqito_iso532_1"
+    },
+    "aesthetics_4axis": {
+      "backend": "calibrated_audiobox_proxy (install audiobox_aesthetics & fadtk for neural scoring)",
+      "axes_1_to_10": {
+        "PQ": 8.306,
+        "PC": 6.046,
+        "CE": 6.098,
+        "CU": 7.202
+      },
+      "is_outlier": false
+    }
+  },
+  "urls": {
+    "wav": "showcase/or_01_sterile_horizon/master_mix.wav",
+    "png": "showcase/or_01_sterile_horizon/or_visual.png",
+    "manifest": "showcase/or_01_sterile_horizon/or_manifest.json"
+  }
+}

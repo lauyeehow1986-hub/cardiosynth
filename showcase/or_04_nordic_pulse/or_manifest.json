@@ -1,0 +1,61 @@
+{
+  "suite_id": "or_04_nordic_pulse",
+  "title": "OR Suite 4: Nordic Pulse",
+  "genre": "Cinematic Downtempo Synthwave & Cello Pad",
+  "surgical_phase": "Cardiothoracic Endurance & Team Steadiness",
+  "key": "C Minor / Eb Major",
+  "bpm": 88.0,
+  "duration_sec": 48.0,
+  "seed": 404,
+  "sample_rate": 44100,
+  "channels": 2,
+  "or_notch_db": -5.5,
+  "reverb_wet": 0.4,
+  "piece_fingerprint": "e52b22835609e0db4ec138bcc69c40c57b72c1427f2304ca9359fb658da3043d",
+  "wav_sha256": "b56ab23e207bc116dc8d0d55a9c0f545b5c9be0605ec2a9f31be1a40e94b1344",
+  "audit_or": {
+    "passed": true,
+    "gates": {
+      "or_gate_1_no_clipping": true,
+      "or_gate_2_low_dc_offset": true,
+      "or_gate_3_or_loudness_calibrated": true,
+      "or_gate_4_true_stereo_width": true,
+      "or_gate_5_iec_alarm_headroom": true,
+      "or_gate_6_anti_fatigue_smoothness": true,
+      "or_gate_7_crest_dynamism": true,
+      "or_gate_8_aesthetics_non_outlier": true
+    },
+    "perceptual_gates_passed": true,
+    "metrics": {
+      "sample_rate": 44100,
+      "channels": 2,
+      "peak": 0.4887,
+      "dc_offset": 0.000367,
+      "rms": 0.1265,
+      "lufs": -16.0,
+      "stereo_diff_rms": 0.0812,
+      "stereo_correlation": 0.794,
+      "zwicker_loudness_sones": 2.246,
+      "sharpness_acum": 0.518,
+      "roughness_asper": 0.006,
+      "ear_peak_2_4khz_energy_ratio": 0.0,
+      "crest_factor_db": 12.03,
+      "perceptual_backend": "mosqito_iso532_1"
+    },
+    "aesthetics_4axis": {
+      "backend": "calibrated_audiobox_proxy (install audiobox_aesthetics & fadtk for neural scoring)",
+      "axes_1_to_10": {
+        "PQ": 8.137,
+        "PC": 5.967,
+        "CE": 6.187,
+        "CU": 7.162
+      },
+      "is_outlier": false
+    }
+  },
+  "urls": {
+    "wav": "showcase/or_04_nordic_pulse/master_mix.wav",
+    "png": "showcase/or_04_nordic_pulse/or_visual.png",
+    "manifest": "showcase/or_04_nordic_pulse/or_manifest.json"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "title": "Suite No. 1: KCNQ1 Dissociation & Cath-Lab Resolution",
+  "piece_fingerprint": "703375e600b15d06e65c48587b9824499aaf3925baa3f4e24cb66ac60fa51941",
+  "genomic_preset": "KCNQ1_LQT1",
+  "genomic_fingerprint": "f7458639d73c2735",
+  "rhythm": "complete_av_block",
+  "duration_sec": 12.0,
+  "seed": 2026,
+  "sample_rate": 22050,
+  "audit_10_gates": {
+    "passed": true,
+    "gates": {
+      "gate_1_no_clipping": true,
+      "gate_2_low_dc_offset": true,
+      "gate_3_audible_rms": true,
+      "gate_4_stereo_separation": true,
+      "gate_5_emd_alignment": true,
+      "gate_6_multimodal_events": true,
+      "gate_7_reynolds_q_consistency": true,
+      "gate_8_zwicker_bark_balance": true,
+      "gate_9_anti_fatigue_roughness_sharpness": true,
+      "gate_10_musical_crest_dynamism": true
+    },
+    "metrics": {
+      "sample_rate": 22050,
+      "peak": 0.7901,
+      "dc_offset": 0.0,
+      "rms": 0.1062,
+      "stereo_diff_rms": 0.0752,
+      "expected_emd_ms": 38.0,
+      "measured_emd_ms": 38.0,
+      "reynolds_number": 2650.0,
+      "doppler_filter_q": 6.821,
+      "zwicker_loudness_sones": 43.314,
+      "sharpness_acum": 1.105,
+      "roughness_asper": 0.781,
+      "ear_peak_2_4khz_energy_ratio": 0.0243,
+      "crest_factor_db": 17.35,
+      "perceptual_backend": "bark_zwicker_fallback"
+    }
+  },
+  "aesthetics_4axis": {
+    "backend": "calibrated_audiobox_proxy (install audiobox_aesthetics & fadtk for neural scoring)",
+    "axes_1_to_10": {
+      "PQ": 8.6,
+      "PC": 7.331,
+      "CE": 6.886,
+      "CU": 7.743
+    },
+    "is_outlier": false
+  },
+  "files": {
+    "master_mix": "master_mix.wav",
+    "haptic_subpac": "stem_haptic_subpac.wav",
+    "shockwave_cue": "cue_shockwave_ivl.wav",
+    "visual_png": "showcase_visual.png",
+    "score_json": "score.json",
+    "control_bundle": "control_bundle_osc_mpe_ump_dmx.json"
+  }
+}

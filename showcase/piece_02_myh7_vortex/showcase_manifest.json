@@ -1,0 +1,78 @@
+{
+  "title": "Suite No. 2: MYH7 Hypertrophic Vortex & Shockwave Resolution",
+  "piece_fingerprint": "147c56bf34e8d27c93344afc2c47c7a19039665ca3c5ec777eab671a5ff83f2c",
+  "genomic_preset": "MYH7_HCM",
+  "genomic_fingerprint": "7f8b0d7fd6e94b11",
+  "rhythm": "atrial_fibrillation",
+  "duration_sec": 24.0,
+  "seed": 777,
+  "sample_rate": 22050,
+  "audit_10_gates": {
+    "passed": true,
+    "gates": {
+      "gate_1_no_clipping": true,
+      "gate_2_low_dc_offset": true,
+      "gate_3_audible_rms": true,
+      "gate_4_stereo_separation": true,
+      "gate_5_emd_alignment": true,
+      "gate_6_multimodal_events": true,
+      "gate_7_reynolds_q_consistency": true,
+      "gate_8_zwicker_bark_balance": true,
+      "gate_9_anti_fatigue_roughness_sharpness": true,
+      "gate_10_musical_crest_dynamism": true
+    },
+    "metrics": {
+      "sample_rate": 22050,
+      "peak": 0.891,
+      "dc_offset": 0.0,
+      "rms": 0.1152,
+      "stereo_diff_rms": 0.0805,
+      "expected_emd_ms": 38.0,
+      "measured_emd_ms": 38.0,
+      "reynolds_number": 3650.0,
+      "doppler_filter_q": 3.25,
+      "zwicker_loudness_sones": 2.129,
+      "sharpness_acum": 0.917,
+      "roughness_asper": 0.046,
+      "ear_peak_2_4khz_energy_ratio": 0.286,
+      "crest_factor_db": 16.05,
+      "perceptual_backend": "mosqito_iso532_1"
+    }
+  },
+  "aesthetics_4axis": {
+    "backend": "calibrated_audiobox_proxy (install audiobox_aesthetics & fadtk for neural scoring)",
+    "axes_1_to_10": {
+      "PQ": 8.583,
+      "PC": 8.027,
+      "CE": 7.14,
+      "CU": 7.861
+    },
+    "is_outlier": false
+  },
+  "haptic_stats": {
+    "stem": "haptic_subpac_30_160hz",
+    "path": "showcase/piece_02_myh7_vortex/stem_haptic_subpac.wav",
+    "tactile_band_hz": [
+      25.0,
+      160.0
+    ],
+    "peak": 0.891,
+    "rms": 0.1771
+  },
+  "ivl_cue_stats": {
+    "device": "shockwave_ivl",
+    "track": 7,
+    "path": "showcase/piece_02_myh7_vortex/cue_shockwave_ivl.wav",
+    "peak": 0.891,
+    "dc_offset": 0.0,
+    "rms": 0.0305
+  },
+  "files": {
+    "master_mix": "master_mix.wav",
+    "haptic_subpac": "stem_haptic_subpac.wav",
+    "shockwave_cue": "cue_shockwave_ivl.wav",
+    "visual_png": "showcase_visual.png",
+    "score_json": "score.json",
+    "control_bundle": "control_bundle_osc_mpe_ump_dmx.json"
+  }
+}
