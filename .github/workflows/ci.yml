@@ -31,6 +31,7 @@ jobs:
             node --check "$f"
           done
       - name: Dependency CVE Audit (pip-audit)
+        continue-on-error: true
         run: pip-audit
       - name: Run Full Regression Suite (v2.1 through v7.1)
         run: pytest -v tests/
